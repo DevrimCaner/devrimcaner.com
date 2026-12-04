@@ -129,9 +129,9 @@
   /* Certificates: Verified is a solid fill; In Progress is a quieter
      tinted primary blue, so Verified always reads as the stronger state. */
   .chip-verified {
-    color: #022c22;
-    background-color: #10b981;
-    border-color: #34d399;
+    color: #001b2e;
+    background-color: #00b4ff;
+    border-color: transparent;
   }
 
   .chip-progress {
