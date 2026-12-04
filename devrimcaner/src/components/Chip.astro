@@ -1,15 +1,19 @@
 ---
 // Small pill used for technologies and certificate status.
-// tone: "default" (blue-tinted) | "muted" (neutral gray).
-const { tone = 'default', class: className, ...rest } = Astro.props;
+//   tone:  "tech" (uses `color`, a hex value) | "verified" | "progress"
+//   color: brand color for tone="tech"; falls back to the primary blue.
+const { tone = 'tech', color, class: className, ...rest } = Astro.props;
+
+const tones = {
+  tech: 'chip-tech',
+  verified: 'chip-verified',
+  progress: 'chip-progress',
+};
 ---
 
 <span
-  class:list={[
-    'inline-flex min-h-5 items-center rounded-md px-2.5 py-[5px] text-xs leading-4 font-medium',
-    tone === 'muted' ? 'bg-muted text-muted-fg' : 'bg-chip text-chip-fg',
-    className,
-  ]}
+  class:list={['inline-flex min-h-5 items-center rounded-md border px-2.5 py-[5px] text-xs leading-4 font-semibold', tones[tone], className]}
+  style={tone === 'tech' && color ? `--tech: ${color}` : undefined}
   {...rest}
 >
   <slot />

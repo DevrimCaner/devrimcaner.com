@@ -35,6 +35,7 @@ Edit `src/data/en.json` and `src/data/tr.json`, then commit and push. Both files
 - Project and experience `url` values are optional; when present they must be `http(s)` URLs.
 - `description` is either a string (one paragraph) or an array of strings (bullet list).
 - Certificate `badge` is a path to an image in `public/` (e.g. `/certificates/harvard.png`). Add an optional `url` to make the whole certificate card open that link in a new tab.
+- Technology chip colors live in `src/data/tech-colors.json` (technology name → hex color, names exactly as in the `techs` arrays). Change a color there and it updates everywhere; a technology without an entry uses the primary blue.
 - `navigation.sections` holds the top-menu labels (`about`, `projects`, `certificates`, `experience`).
 - `about.showMore` / `about.showLess` and `projects.showAll` are the button labels. About text longer than ~400 characters is shortened with "Show more"; only the first two projects are shown until "Show all" is clicked (both limits are constants at the top of `About.astro` and `Projects.astro`).
 - `skills` is kept in the files but not rendered, as before. `src/data/data.json` is an older, unused copy of the content kept for reference.

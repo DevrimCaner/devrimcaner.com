@@ -1,5 +1,6 @@
 ---
 import Chip from './Chip.astro';
+import { getTechColor } from '../lib/content.js';
 
 const { techs = [] } = Astro.props;
 ---
@@ -9,7 +10,7 @@ const { techs = [] } = Astro.props;
     <ul class="mt-2 flex list-none flex-wrap gap-2 p-0" aria-label="Technologies">
       {techs.map((tech) => (
         <li class="mt-1">
-          <Chip>{tech}</Chip>
+          <Chip color={getTechColor(tech)}>{tech}</Chip>
         </li>
       ))}
     </ul>

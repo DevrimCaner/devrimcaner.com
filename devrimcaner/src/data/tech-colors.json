@@ -1,0 +1,20 @@
+{
+  "Bash": "#4EAA25",
+  "C#": "#A179DC",
+  "Django": "#44B78B",
+  "Docker": "#2496ED",
+  "Flask": "#3BABC3",
+  "Google Maps API": "#EA4335",
+  "HTML & CSS": "#E34F26",
+  "IGDB API": "#9147FF",
+  "JavaScript": "#F7DF1E",
+  "Linux": "#FCC624",
+  "MySQL": "#F29111",
+  "PHP": "#9B8CFF",
+  "PostgreSQL": "#4169E1",
+  "Python": "#5A9FD4",
+  "ReactJS": "#61DAFB",
+  "Unity": "#CBD5E1",
+  "Windows Server": "#0078D4",
+  "Windows Services": "#00A4EF"
+}

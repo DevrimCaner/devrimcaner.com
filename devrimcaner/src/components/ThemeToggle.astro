@@ -2,22 +2,20 @@
 import Icon from './Icon.astro';
 ---
 
-<div class="inline-flex items-center gap-1.5 rounded-full bg-chip px-1 py-0.5">
-  <span class="flex items-center text-fg-2"><Icon name="sun" size={14} /></span>
-  <button
-    type="button"
-    role="switch"
-    aria-checked="true"
-    aria-label="Switch to light mode"
-    data-theme-toggle
-    class="group relative h-5 w-9 shrink-0 cursor-pointer rounded-full border border-line bg-chip transition-colors duration-200 hover:opacity-95 aria-checked:border-primary-line aria-checked:bg-primary"
-  >
-    <span
-      class="absolute top-1/2 left-0.5 size-3.5 -translate-y-1/2 rounded-full bg-surface transition-transform duration-200 group-aria-checked:translate-x-4"
-    ></span>
-  </button>
-  <span class="flex items-center text-fg-2"><Icon name="moon" size={14} /></span>
-</div>
+<!--
+  Icon-only theme button. The icon shows the mode you switch *to*: a sun in
+  dark mode, a moon in light mode. It is chosen by CSS from the `dark` class,
+  so it is correct on first paint, before any script runs.
+-->
+<button
+  type="button"
+  aria-label="Switch to light mode"
+  data-theme-toggle
+  class="inline-flex size-9 cursor-pointer items-center justify-center rounded-full text-link transition-colors duration-200 hover:bg-chip"
+>
+  <Icon name="sun" size={20} class="hidden dark:block" />
+  <Icon name="moon" size={20} class="block dark:hidden" />
+</button>
 
 <script>
   // Same storage key and values ("dark" | "light") as the previous Joy UI
@@ -28,7 +26,6 @@ import Icon from './Icon.astro';
   const sync = () => {
     const isDark = root.classList.contains('dark');
     document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
-      button.setAttribute('aria-checked', String(isDark));
       button.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
     });
   };

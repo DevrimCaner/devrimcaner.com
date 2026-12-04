@@ -33,7 +33,7 @@ const cardClass = 'relative h-full items-center px-6 pt-5 pb-4 text-center trans
                 {url && <span class="sr-only"> (opens in a new tab)</span>}
               </h3>
               <div class="mt-auto flex w-full justify-end pt-1">
-                <Chip tone={verified ? 'default' : 'muted'} aria-label={`Verification status: ${status}`}>
+                <Chip tone={verified ? 'verified' : 'progress'} aria-label={`Verification status: ${status}`}>
                   {verified ? `✓ ${status}` : status}
                 </Chip>
               </div>

@@ -1,6 +1,7 @@
 import { z } from 'astro/zod';
 import en from '../data/en.json';
 import tr from '../data/tr.json';
+import techColorsJson from '../data/tech-colors.json';
 
 /**
  * Content contract for src/data/<locale>.json. Every locale file is parsed
@@ -99,6 +100,15 @@ const content = {
 };
 
 export const getContent = (locale) => content[locale];
+
+/**
+ * Technology chip colors (src/data/tech-colors.json): one hex color per
+ * technology name, exactly as written in the "techs" arrays. Technologies
+ * without an entry use the primary blue.
+ */
+const techColors = z.record(z.string(), z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Use a 6-digit hex color, e.g. #F7DF1E')).parse(techColorsJson);
+
+export const getTechColor = (tech) => techColors[tech] ?? null;
 
 /** Prefix a site-relative path with the configured base path. */
 export const withBase = (path = '') => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
