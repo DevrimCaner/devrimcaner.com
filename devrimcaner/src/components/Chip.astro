@@ -1,0 +1,16 @@
+---
+// Small pill used for technologies and certificate status.
+// tone: "default" (blue-tinted) | "muted" (neutral gray).
+const { tone = 'default', class: className, ...rest } = Astro.props;
+---
+
+<span
+  class:list={[
+    'inline-flex min-h-5 items-center rounded-md px-2.5 py-[5px] text-xs leading-4 font-medium',
+    tone === 'muted' ? 'bg-muted text-muted-fg' : 'bg-chip text-chip-fg',
+    className,
+  ]}
+  {...rest}
+>
+  <slot />
+</span>

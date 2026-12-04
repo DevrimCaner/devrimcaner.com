@@ -1,0 +1,17 @@
+---
+import Chip from './Chip.astro';
+
+const { techs = [] } = Astro.props;
+---
+
+{
+  techs.length > 0 && (
+    <ul class="mt-2 flex list-none flex-wrap gap-2 p-0" aria-label="Technologies">
+      {techs.map((tech) => (
+        <li class="mt-1">
+          <Chip>{tech}</Chip>
+        </li>
+      ))}
+    </ul>
+  )
+}

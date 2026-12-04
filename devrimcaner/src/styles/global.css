@@ -1,0 +1,124 @@
+@import 'tailwindcss';
+
+/*
+ * Dark mode is class-based: the inline script in BaseLayout.astro adds
+ * `.dark` to <html> before first paint, based on the stored preference
+ * (localStorage "portfolio-theme", default "dark").
+ */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/*
+ * Semantic color tokens. Components only use these (bg-surface, text-fg,
+ * text-link, ...), so the palette and both color schemes are defined in
+ * exactly one place below.
+ */
+@theme inline {
+  --color-body: var(--c-body);
+  --color-surface: var(--c-surface);
+  --color-fg: var(--c-fg);
+  --color-fg-2: var(--c-fg-2);
+  --color-fg-3: var(--c-fg-3);
+  --color-line: var(--c-line);
+  --color-primary: var(--c-primary);
+  --color-primary-hover: var(--c-primary-hover);
+  --color-primary-active: var(--c-primary-active);
+  --color-primary-line: var(--c-primary-line);
+  --color-link: var(--c-link);
+  --color-chip: var(--c-chip);
+  --color-chip-fg: var(--c-chip-fg);
+  --color-muted: var(--c-muted);
+  --color-muted-fg: var(--c-muted-fg);
+  --color-header: var(--c-header);
+  --color-focus: var(--c-focus);
+}
+
+@theme {
+  /* Same breakpoints as the previous Joy UI layout (sm 600px, md 900px). */
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 900px;
+  --breakpoint-lg: 1200px;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --shadow-glow: 0 0 20px rgb(59 130 246 / 0.5);
+}
+
+/* Light scheme */
+:root {
+  color-scheme: light;
+  --c-body: #f4f7fb;
+  --c-surface: #ffffff;
+  --c-fg: #171a1c;
+  --c-fg-2: #32383e;
+  --c-fg-3: #555e68;
+  --c-line: #cdd7e1;
+  --c-primary: #1d4ed8;
+  --c-primary-hover: #2563eb;
+  --c-primary-active: #1e40af;
+  --c-primary-line: #3b82f6;
+  --c-link: #1e40af;
+  --c-chip: #eff6ff;
+  --c-chip-fg: #1e40af;
+  --c-muted: #f0f4f8;
+  --c-muted-fg: #32383e;
+  --c-header: rgb(255 255 255 / 0.86);
+  --c-focus: #2563eb;
+}
+
+/* Dark scheme (default) */
+:root.dark {
+  color-scheme: dark;
+  --c-body: #0a1120;
+  --c-surface: #0f1a2e;
+  --c-fg: #f0f4f8;
+  --c-fg-2: #cdd7e1;
+  --c-fg-3: #9fa6ad;
+  --c-line: #26344d;
+  --c-primary: #3b82f6;
+  --c-primary-hover: #60a5fa;
+  --c-primary-active: #2563eb;
+  --c-primary-line: #3b82f6;
+  --c-link: #60a5fa;
+  --c-chip: #13284a;
+  --c-chip-fg: #dbeafe;
+  --c-muted: #1c2433;
+  --c-muted-fg: #cdd7e1;
+  --c-header: rgb(15 23 42 / 0.72);
+  --c-focus: #60a5fa;
+}
+
+@layer base {
+  html {
+    --navbar-height: 56px;
+    background-color: var(--c-body);
+    color: var(--c-fg);
+    scroll-behavior: smooth;
+    scroll-padding-top: calc(var(--navbar-height) + 1rem);
+  }
+
+  body {
+    min-height: 100dvh;
+    margin: 0;
+    overscroll-behavior-y: none;
+    background-color: var(--c-body);
+    color: var(--c-fg);
+    font-family: var(--font-sans);
+    line-height: 1.5;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--c-focus);
+    outline-offset: 3px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}

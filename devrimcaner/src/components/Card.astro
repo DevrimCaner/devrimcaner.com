@@ -1,0 +1,7 @@
+---
+const { class: className } = Astro.props;
+---
+
+<article class:list={['flex flex-col gap-3 rounded-lg border border-line bg-surface text-fg-2', className]}>
+  <slot />
+</article>

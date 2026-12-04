@@ -1,0 +1,10 @@
+---
+import SectionHeading from './SectionHeading.astro';
+
+const { data } = Astro.props;
+---
+
+<section id="about" aria-labelledby="about-heading" class="mb-16">
+  <SectionHeading id="about-heading" class="mb-2">{data.heading}</SectionHeading>
+  <p class="text-lg leading-normal whitespace-pre-line text-fg-2">{data.content}</p>
+</section>

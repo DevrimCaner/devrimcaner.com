@@ -1,0 +1,19 @@
+---
+// A description is either one paragraph (string) or a list of points
+// (string[]). Experience and Projects share this so both stay consistent.
+const { description } = Astro.props;
+---
+
+{
+  Array.isArray(description) ? (
+    <ul class="mt-3 flex list-none flex-col gap-1.5 p-0">
+      {description.map((item) => (
+        <li class="flex items-start gap-2.5 text-sm leading-[1.6] text-fg-3 before:mt-[7px] before:size-1.5 before:shrink-0 before:rounded-full before:bg-primary before:content-['']">
+          {item}
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p class="mt-2 text-sm text-fg-3">{description}</p>
+  )
+}

@@ -1,0 +1,40 @@
+---
+import Card from './Card.astro';
+import Chip from './Chip.astro';
+import SectionHeading from './SectionHeading.astro';
+import { withBase } from '../lib/content.js';
+
+const { data } = Astro.props;
+const items = data?.items ?? [];
+---
+
+{
+  items.length > 0 && (
+    <section id="certificates" aria-labelledby="certificates-heading" class="mb-16">
+      <SectionHeading id="certificates-heading" class="mb-4">{data.heading}</SectionHeading>
+      <ul class="grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 md:grid-cols-3">
+        {items.map(({ title, badge, verified }) => {
+          const status = verified ? data.verifiedLabel : data.completedLabel;
+          const src = badge.startsWith('/') ? withBase(badge) : badge;
+          return (
+            <li>
+              <Card class="h-full items-center px-6 pt-5 pb-4 text-center transition duration-200 hover:-translate-y-1 hover:border-primary-line">
+                <div class="relative size-[72px] shrink-0 overflow-hidden rounded-md bg-surface">
+                  <img src={src} alt={`${title} certificate badge`} width="72" height="72" loading="lazy" decoding="async" class="size-full object-contain" />
+                </div>
+                <h3 class="line-clamp-2 w-full text-sm leading-[1.35] font-medium text-fg" title={title}>
+                  {title}
+                </h3>
+                <div class="mt-auto flex w-full justify-end pt-1">
+                  <Chip tone={verified ? 'default' : 'muted'} aria-label={`Verification status: ${status}`}>
+                    {verified ? `✓ ${status}` : status}
+                  </Chip>
+                </div>
+              </Card>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  )
+}
