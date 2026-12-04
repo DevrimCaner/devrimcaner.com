@@ -1,0 +1,34 @@
+---
+import Card from './Card.astro';
+import Description from './Description.astro';
+import ExternalLink from './ExternalLink.astro';
+import Period from './Period.astro';
+import SectionHeading from './SectionHeading.astro';
+import TechList from './TechList.astro';
+
+const { heading, items } = Astro.props;
+---
+
+<section id="projects" aria-labelledby="projects-heading" class="mb-16">
+  <SectionHeading id="projects-heading" class="mb-4">{heading}</SectionHeading>
+  <div class="flex flex-col gap-6">
+    {
+      items.map((project) => (
+        <Card class="p-6">
+          <div class="flex flex-wrap justify-between gap-2">
+            {project.url ? (
+              <ExternalLink href={project.url} aria-label={`Open ${project.name}`} class="inline-flex items-center hover:underline">
+                <h3 class="mr-2 text-lg leading-[1.33334] font-semibold text-fg">{project.name}</h3>
+              </ExternalLink>
+            ) : (
+              <h3 class="mr-2 text-lg leading-[1.33334] font-semibold text-fg">{project.name}</h3>
+            )}
+            <Period>{project.period.display}</Period>
+          </div>
+          <Description description={project.description} />
+          <TechList techs={project.techs} />
+        </Card>
+      ))
+    }
+  </div>
+</section>

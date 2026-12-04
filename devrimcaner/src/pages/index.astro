@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { defaultLocale, getContent, locales, withBase } from '../lib/content.js';
+
+// The root URL picks a language: the visitor's saved choice
+// (localStorage "portfolio-language") or English. Any #section anchor is
+// carried over, so old links like /#projects keep working.
+const data = getContent(defaultLocale);
+const targets = Object.fromEntries(locales.map(({ code }) => [code, withBase(`${code}/`)]));
+const fallback = targets[defaultLocale];
+---
+
+<BaseLayout title={data.meta.title} description={data.meta.description} noindex>
+  <script is:inline define:vars={{ targets, fallback }}>
+    var target = fallback;
+    try {
+      target = targets[localStorage.getItem('portfolio-language')] || fallback;
+    } catch (e) {}
+    location.replace(target + location.hash);
+  </script>
+  <noscript><meta http-equiv="refresh" content={`0; url=${fallback}`} /></noscript>
+  <main id="main-content" class="mx-auto flex min-h-screen max-w-[1200px] items-center justify-center gap-6 px-6">
+    {
+      locales.map(({ code }) => (
+        <a href={targets[code]} hreflang={code} class="font-semibold text-link hover:underline">
+          {getContent(code).meta.title}
+        </a>
+      ))
+    }
+  </main>
+</BaseLayout>

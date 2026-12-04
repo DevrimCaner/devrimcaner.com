@@ -1,0 +1,35 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button
+  type="button"
+  aria-label="Scroll to top"
+  aria-hidden="true"
+  tabindex="-1"
+  data-scroll-top
+  class="pointer-events-none fixed right-4 bottom-4 z-[900] inline-flex size-9 translate-y-3 cursor-pointer items-center justify-center rounded-full bg-primary text-white opacity-0 shadow-md transition duration-200 hover:bg-primary-hover active:bg-primary-active data-visible:pointer-events-auto data-visible:translate-y-0 data-visible:opacity-100 md:right-6 md:bottom-6"
+>
+  <Icon name="arrowUp" size={20} />
+</button>
+
+<script>
+  // Shown once the About section has scrolled out of view, so it never
+  // overlaps the intro; hidden again near the top of the page.
+  const button = document.querySelector('[data-scroll-top]');
+  const about = document.getElementById('about');
+
+  if (button && about) {
+    const setVisible = (visible) => {
+      button.toggleAttribute('data-visible', visible);
+      button.setAttribute('aria-hidden', String(!visible));
+      button.tabIndex = visible ? 0 : -1;
+    };
+
+    new IntersectionObserver(([entry]) => setVisible(entry.boundingClientRect.bottom < 0), { threshold: 0 }).observe(about);
+
+    // No explicit `behavior`: global.css sets `scroll-behavior: smooth`
+    // (and turns it off under prefers-reduced-motion).
+    button.addEventListener('click', () => window.scrollTo({ top: 0 }));
+  }
+</script>

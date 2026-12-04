@@ -1,0 +1,82 @@
+---
+import '../styles/global.css';
+import { withBase } from '../lib/content.js';
+
+/**
+ * Document shell shared by every page: <head> metadata, the pre-paint color
+ * scheme script, and the skip link.
+ *   lang       — html lang attribute
+ *   title, description
+ *   canonical  — absolute URL of this page (optional)
+ *   alternates — [{ hreflang, href }] for language alternates (optional)
+ *   ogLocale, ogLocaleAlternates, siteName — Open Graph (optional)
+ *   noindex    — keep a utility page (redirect, 404) out of search results
+ */
+const {
+  lang = 'en',
+  title,
+  description,
+  canonical,
+  alternates = [],
+  ogLocale,
+  ogLocaleAlternates = [],
+  siteName,
+  noindex = false,
+} = Astro.props;
+
+const image = new URL('profile.jpg', Astro.site).href;
+---
+
+<!doctype html>
+<html lang={lang} class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!--
+      Dark is the default scheme (server-rendered class above). Before first
+      paint, honor a stored preference so there is no flash of the wrong theme.
+    -->
+    <script is:inline>
+      try {
+        var mode = localStorage.getItem('portfolio-theme');
+        if (mode === 'system') mode = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        if (mode === 'light') document.documentElement.classList.remove('dark');
+      } catch (e) {}
+    </script>
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {canonical && <link rel="canonical" href={canonical} />}
+    {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
+    <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
+    <meta name="theme-color" content="#0a1120" />
+    {
+      canonical && (
+        <>
+          <meta property="og:title" content={title} />
+          <meta property="og:description" content={description} />
+          <meta property="og:type" content="website" />
+          <meta property="og:url" content={canonical} />
+          <meta property="og:image" content={image} />
+          {siteName && <meta property="og:site_name" content={siteName} />}
+          {ogLocale && <meta property="og:locale" content={ogLocale} />}
+          {ogLocaleAlternates.map((alt) => <meta property="og:locale:alternate" content={alt} />)}
+          <meta name="twitter:card" content="summary" />
+          <meta name="twitter:title" content={title} />
+          <meta name="twitter:description" content={description} />
+          <meta name="twitter:image" content={image} />
+        </>
+      )
+    }
+    <slot name="head" />
+  </head>
+  <body>
+    <a
+      href="#main-content"
+      class="fixed -top-20 left-4 z-[2000] bg-primary px-4 py-3 font-bold text-white focus:top-4"
+    >
+      Skip to content
+    </a>
+    <slot />
+  </body>
+</html>

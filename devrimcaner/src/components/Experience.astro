@@ -1,0 +1,38 @@
+---
+import Card from './Card.astro';
+import Description from './Description.astro';
+import ExternalLink from './ExternalLink.astro';
+import Period from './Period.astro';
+import SectionHeading from './SectionHeading.astro';
+import TechList from './TechList.astro';
+
+const { heading, items } = Astro.props;
+---
+
+<section id="experience" aria-labelledby="experience-heading" class="mb-16">
+  <SectionHeading id="experience-heading" class="mb-4">{heading}</SectionHeading>
+  <div class="flex flex-col gap-6">
+    {
+      items.map((job) => (
+        <Card class="p-6">
+          <div>
+            {job.url ? (
+              <ExternalLink href={job.url} aria-label={`${job.role} at ${job.company}`} class="inline-flex items-baseline hover:underline">
+                <h3 class="mr-2 font-medium text-fg">
+                  {job.role} @ {job.company}
+                </h3>
+              </ExternalLink>
+            ) : (
+              <h3 class="mr-2 font-medium text-fg">
+                {job.role} @ {job.company}
+              </h3>
+            )}
+            <Period class="mt-1">{job.period}</Period>
+          </div>
+          <Description description={job.description} />
+          <TechList techs={job.techs} />
+        </Card>
+      ))
+    }
+  </div>
+</section>

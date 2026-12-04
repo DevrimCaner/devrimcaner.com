@@ -1,0 +1,7 @@
+---
+const { id, class: className } = Astro.props;
+---
+
+<h2 id={id} class:list={['text-3xl leading-[1.33334] font-bold tracking-[-0.025em] text-fg', className]}>
+  <slot />
+</h2>

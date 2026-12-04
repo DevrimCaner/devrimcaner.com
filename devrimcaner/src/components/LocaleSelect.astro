@@ -1,0 +1,37 @@
+---
+import { locales, withBase } from '../lib/content.js';
+
+const { locale } = Astro.props;
+---
+
+<select
+  aria-label="Select language"
+  data-locale-select
+  class="min-w-[72px] cursor-pointer rounded-md border-none bg-transparent px-2 py-1 text-sm font-medium text-link"
+>
+  {
+    locales.map((item) => (
+      <option value={item.code} data-href={withBase(`${item.code}/`)} selected={item.code === locale} class="bg-surface text-fg">
+        {item.label}
+      </option>
+    ))
+  }
+</select>
+
+<script>
+  // Same storage key as before; the root page (/) reads it to pick a locale.
+  const STORAGE_KEY = 'portfolio-language';
+
+  document.querySelectorAll('[data-locale-select]').forEach((select) => {
+    select.addEventListener('change', () => {
+      const option = select.selectedOptions[0];
+      try {
+        localStorage.setItem(STORAGE_KEY, select.value);
+      } catch {
+        // Storage unavailable: navigation still works, the choice just isn't remembered.
+      }
+      // Keep the reader's place on the page when switching language.
+      window.location.href = option.dataset.href + window.location.hash;
+    });
+  });
+</script>

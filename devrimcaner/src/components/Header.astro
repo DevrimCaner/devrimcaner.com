@@ -1,0 +1,86 @@
+---
+import Icon from './Icon.astro';
+import LocaleSelect from './LocaleSelect.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { sectionIds } from '../lib/sections.js';
+
+const { locale } = Astro.props;
+---
+
+<header class="sticky top-0 z-[1000] bg-header px-4 py-2 backdrop-blur-md md:px-6 dark:backdrop-blur-lg">
+  <div class="mx-auto grid min-h-10 w-full max-w-[1200px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 md:gap-x-4">
+    <div class="flex min-w-0 items-center justify-self-start">
+      <button
+        type="button"
+        aria-label="Open navigation menu"
+        aria-controls="mobile-menu"
+        data-menu-open
+        class="inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-fg-2 hover:bg-chip md:hidden"
+      >
+        <Icon name="menu" size={18} />
+      </button>
+    </div>
+
+    <div></div>
+
+    <div class="flex min-w-0 items-center justify-end gap-1.5 justify-self-end">
+      <ThemeToggle />
+      <LocaleSelect locale={locale} />
+    </div>
+  </div>
+</header>
+
+<dialog
+  id="mobile-menu"
+  aria-label="Navigation menu"
+  class="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[clamp(256px,20%,100%)] max-w-full bg-surface p-4 text-fg shadow-xl backdrop:bg-black/25 backdrop:backdrop-blur-sm"
+>
+  <div class="mb-4 flex justify-end">
+    <button
+      type="button"
+      aria-label="Close navigation menu"
+      data-menu-close
+      class="inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-fg-2 hover:bg-chip"
+    >
+      <Icon name="x" size={18} />
+    </button>
+  </div>
+  <nav aria-label="Mobile navigation">
+    <ul class="flex list-none flex-col gap-2 p-0">
+      {
+        sectionIds.map((id) => (
+          <li>
+            <a href={`#${id}`} data-menu-link class="block px-2 py-1 font-semibold text-fg capitalize hover:underline">
+              {id}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </nav>
+  <div class="mt-4">
+    <LocaleSelect locale={locale} />
+  </div>
+</dialog>
+
+<script>
+  const menu = document.getElementById('mobile-menu');
+
+  document.querySelector('[data-menu-open]')?.addEventListener('click', () => menu.showModal());
+  document.querySelector('[data-menu-close]')?.addEventListener('click', () => menu.close());
+  menu.querySelectorAll('[data-menu-link]').forEach((link) => link.addEventListener('click', () => menu.close()));
+
+  // Clicking the backdrop (outside the panel) closes the menu, like the old drawer.
+  menu.addEventListener('click', (event) => {
+    if (event.target === menu) {
+      const { left, right, top, bottom } = menu.getBoundingClientRect();
+      const inside = event.clientX >= left && event.clientX <= right && event.clientY >= top && event.clientY <= bottom;
+      if (!inside) menu.close();
+    }
+  });
+
+  // The menu is mobile-only: close it if the viewport grows past the breakpoint.
+  window.matchMedia('(min-width: 900px)').addEventListener('change', (event) => {
+    if (event.matches) menu.close();
+  });
+</script>
