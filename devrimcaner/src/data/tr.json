@@ -16,12 +16,15 @@
       "about": "Hakkımda",
       "experience": "Deneyim",
       "projects": "Projeler",
+      "certificates": "Sertifikalar",
       "contact": "İletişim"
     }
   },
   "about": {
     "heading": "Hakkımda",
-    "content": "Teknolojiyle tanışmam erken yaşlarda oldu; oyunlar ve bilgisayarlar, bunu bir kariyer olarak görmeden çok önce merakımı tetikledi. Zamanla bu merak, sistemlerin nasıl çalıştığını anlama, onları geliştirme ve teknolojiyi gerçek problemlere çözüm üretmek için kullanma tutkusuna dönüştü.\n\nBeni en çok motive eden şey, sistemlere bir bütün olarak yaklaşmak; mimarisini, otomasyon süreçlerini, güvenlik tarafını ve güvenilir şekilde çalışmasını sağlayan detayları anlamak. Bu bakış açısı, DevSecOps alanına olan ilgimin de temelini oluşturuyor: güvenliğin sonradan eklenen bir unsur değil, sistemin en başından itibaren tasarımın bir parçası olduğu çözümler geliştirmek istiyorum.\n\nŞu anda AWS, Kubernetes ve Terraform gibi teknolojiler üzerinde çalışarak cloud-native yetkinliklerimi geliştiriyorum. Kişisel projelerimden biri olan hisse senedi simülasyon platformu üzerinde çalışırken ölçeklenebilir mimariler ve modern mühendislik yaklaşımları konusunda kendimi geliştirmeye devam ediyorum.\n\nTeknoloji dışında finans ve yatırım dünyasını takip ediyor, oyun tasarımıyla ilgileniyor, spor yaparak kendimi geliştirmeye devam ediyor ve öğrendiklerimi zaman zaman YouTube içerikleriyle paylaşıyorum. Ayrıca Almancamı geliştirirken, yerel bir Speaking Club aracılığıyla İngilizcemi aktif tutmaya çalışıyorum.\n\nBenim için iyi mühendislik; merak etmek, sürekli öğrenmek ve karmaşık problemleri güvenilir, güvenli ve anlamlı çözümlere dönüştürebilme becerisidir."
+    "content": "Teknolojiyle tanışmam erken yaşlarda oldu; oyunlar ve bilgisayarlar, bunu bir kariyer olarak görmeden çok önce merakımı tetikledi. Zamanla bu merak, sistemlerin nasıl çalıştığını anlama, onları geliştirme ve teknolojiyi gerçek problemlere çözüm üretmek için kullanma tutkusuna dönüştü.\n\nBeni en çok motive eden şey, sistemlere bir bütün olarak yaklaşmak; mimarisini, otomasyon süreçlerini, güvenlik tarafını ve güvenilir şekilde çalışmasını sağlayan detayları anlamak. Bu bakış açısı, DevSecOps alanına olan ilgimin de temelini oluşturuyor: güvenliğin sonradan eklenen bir unsur değil, sistemin en başından itibaren tasarımın bir parçası olduğu çözümler geliştirmek istiyorum.\n\nŞu anda AWS, Kubernetes ve Terraform gibi teknolojiler üzerinde çalışarak cloud-native yetkinliklerimi geliştiriyorum. Kişisel projelerimden biri olan hisse senedi simülasyon platformu üzerinde çalışırken ölçeklenebilir mimariler ve modern mühendislik yaklaşımları konusunda kendimi geliştirmeye devam ediyorum.\n\nTeknoloji dışında finans ve yatırım dünyasını takip ediyor, oyun tasarımıyla ilgileniyor, spor yaparak kendimi geliştirmeye devam ediyor ve öğrendiklerimi zaman zaman YouTube içerikleriyle paylaşıyorum. Ayrıca Almancamı geliştirirken, yerel bir Speaking Club aracılığıyla İngilizcemi aktif tutmaya çalışıyorum.\n\nBenim için iyi mühendislik; merak etmek, sürekli öğrenmek ve karmaşık problemleri güvenilir, güvenli ve anlamlı çözümlere dönüştürebilme becerisidir.",
+    "showMore": "Devamını göster",
+    "showLess": "Daha az göster"
   },
   "experience": {
     "heading": "Deneyim",
@@ -58,6 +61,7 @@
   },
   "projects": {
     "heading": "Projeler",
+    "showAll": "Tümünü göster",
     "items": [
       {
         "id": "devops-lab-maritimetrainer",

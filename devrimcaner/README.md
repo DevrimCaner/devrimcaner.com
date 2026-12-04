@@ -34,14 +34,16 @@ Edit `src/data/en.json` and `src/data/tr.json`, then commit and push. Both files
 - Every project and experience entry needs a unique `id`.
 - Project and experience `url` values are optional; when present they must be `http(s)` URLs.
 - `description` is either a string (one paragraph) or an array of strings (bullet list).
-- Certificate `badge` is a path to an image in `public/` (e.g. `/certificates/harvard.png`).
+- Certificate `badge` is a path to an image in `public/` (e.g. `/certificates/harvard.png`). Add an optional `url` to make the whole certificate card open that link in a new tab.
+- `navigation.sections` holds the top-menu labels (`about`, `projects`, `certificates`, `experience`).
+- `about.showMore` / `about.showLess` and `projects.showAll` are the button labels. About text longer than ~400 characters is shortened with "Show more"; only the first two projects are shown until "Show all" is clicked (both limits are constants at the top of `About.astro` and `Projects.astro`).
 - `skills` is kept in the files but not rendered, as before. `src/data/data.json` is an older, unused copy of the content kept for reference.
 
 ## Project structure
 
 - `src/pages/` — routes: `[lang]/index.astro` (both locales), `index.astro` (language redirect), `404.astro`.
 - `src/layouts/BaseLayout.astro` — `<head>` metadata, hreflang alternates, and the pre-paint theme script.
-- `src/components/` — page sections and UI. The interactive parts (theme switch, language picker, mobile menu, scroll-to-top) are Astro components with small inline scripts; no client framework is shipped.
+- `src/components/` — page sections and UI, in page order: `Header` (top navigation), `Profile`, `About`, `Projects`, `Certificates`, `Experience`. The interactive parts (theme switch, language picker, mobile menu, Show more / Show all, scroll-to-top) are Astro components with small inline scripts; no client framework is shipped. Without JavaScript, all text and projects are simply shown in full.
 - `src/lib/` — content loading/validation and shared constants.
 - `src/styles/global.css` — Tailwind entry point and the color palette for both schemes (edit the `--c-*` variables to retheme).
 - `public/` — static assets, favicon, `robots.txt`, `sitemap.xml`, and the custom-domain `CNAME` file.

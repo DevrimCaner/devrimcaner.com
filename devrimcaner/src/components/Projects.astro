@@ -6,29 +6,53 @@ import Period from './Period.astro';
 import SectionHeading from './SectionHeading.astro';
 import TechList from './TechList.astro';
 
-const { heading, items } = Astro.props;
+const { heading, items, showAll = 'Show all' } = Astro.props;
+
+// Only the first few projects are shown until "Show all" is clicked.
+const INITIAL_COUNT = 2;
+const hasMore = items.length > INITIAL_COUNT;
 ---
 
 <section id="projects" aria-labelledby="projects-heading" class="mb-16">
   <SectionHeading id="projects-heading" class="mb-4">{heading}</SectionHeading>
-  <div class="flex flex-col gap-6">
+  <div class="flex flex-col gap-6" id="projects-list">
     {
-      items.map((project) => (
-        <Card class="p-6">
-          <div class="flex flex-wrap justify-between gap-2">
-            {project.url ? (
-              <ExternalLink href={project.url} aria-label={`Open ${project.name}`} class="inline-flex items-center hover:underline">
+      items.map((project, index) => (
+        <div hidden={index >= INITIAL_COUNT} data-extra={index >= INITIAL_COUNT ? '' : undefined} tabindex={index === INITIAL_COUNT ? -1 : undefined} class="outline-none">
+          <Card class="p-6">
+            <div class="flex flex-wrap justify-between gap-2">
+              {project.url ? (
+                <ExternalLink href={project.url} aria-label={`Open ${project.name}`} class="inline-flex items-center hover:underline">
+                  <h3 class="mr-2 text-lg leading-[1.33334] font-semibold text-fg">{project.name}</h3>
+                </ExternalLink>
+              ) : (
                 <h3 class="mr-2 text-lg leading-[1.33334] font-semibold text-fg">{project.name}</h3>
-              </ExternalLink>
-            ) : (
-              <h3 class="mr-2 text-lg leading-[1.33334] font-semibold text-fg">{project.name}</h3>
-            )}
-            <Period>{project.period.display}</Period>
-          </div>
-          <Description description={project.description} />
-          <TechList techs={project.techs} />
-        </Card>
+              )}
+              <Period>{project.period.display}</Period>
+            </div>
+            <Description description={project.description} />
+            <TechList techs={project.techs} />
+          </Card>
+        </div>
       ))
     }
   </div>
+  {
+    hasMore && (
+      <button type="button" aria-expanded="false" aria-controls="projects-list" data-show-all class="mt-4 cursor-pointer font-semibold text-link hover:underline">
+        {showAll} ({items.length})
+      </button>
+    )
+  }
 </section>
+
+<script>
+  const button = document.querySelector('[data-show-all]');
+  button?.addEventListener('click', () => {
+    const extras = document.querySelectorAll('#projects-list [data-extra]');
+    extras.forEach((item) => (item.hidden = false));
+    button.hidden = true;
+    // Move focus to the first newly revealed project.
+    extras[0]?.focus({ preventScroll: true });
+  });
+</script>

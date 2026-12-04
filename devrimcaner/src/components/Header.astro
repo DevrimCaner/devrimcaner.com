@@ -2,14 +2,15 @@
 import Icon from './Icon.astro';
 import LocaleSelect from './LocaleSelect.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import { sectionIds } from '../lib/sections.js';
+import { sectionIds, sectionLabel } from '../lib/sections.js';
 
-const { locale } = Astro.props;
+const { locale, navigation } = Astro.props;
+const links = sectionIds.map((id) => ({ id, label: sectionLabel(navigation, id) }));
 ---
 
 <header class="sticky top-0 z-[1000] bg-header px-4 py-2 backdrop-blur-md md:px-6 dark:backdrop-blur-lg">
-  <div class="mx-auto grid min-h-10 w-full max-w-[1200px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 md:gap-x-4">
-    <div class="flex min-w-0 items-center justify-self-start">
+  <div class="mx-auto flex min-h-10 w-full max-w-4xl items-center justify-between gap-x-2 md:gap-x-4">
+    <div class="flex min-w-0 items-center gap-1">
       <button
         type="button"
         aria-label="Open navigation menu"
@@ -19,11 +20,24 @@ const { locale } = Astro.props;
       >
         <Icon name="menu" size={18} />
       </button>
+      <a href="#profile" class="truncate px-1 font-bold tracking-[-0.025em] text-fg">{navigation.name}</a>
     </div>
 
-    <div></div>
+    <nav aria-label="Sections" class="hidden md:block">
+      <ul class="flex list-none items-center gap-1 p-0">
+        {
+          links.map(({ id, label }) => (
+            <li>
+              <a href={`#${id}`} class="rounded-md px-3 py-1.5 text-sm font-semibold text-fg-2 transition-colors hover:bg-chip hover:text-link">
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
 
-    <div class="flex min-w-0 items-center justify-end gap-1.5 justify-self-end">
+    <div class="flex shrink-0 items-center justify-end gap-1.5">
       <ThemeToggle />
       <LocaleSelect locale={locale} />
     </div>
@@ -48,10 +62,10 @@ const { locale } = Astro.props;
   <nav aria-label="Mobile navigation">
     <ul class="flex list-none flex-col gap-2 p-0">
       {
-        sectionIds.map((id) => (
+        links.map(({ id, label }) => (
           <li>
-            <a href={`#${id}`} data-menu-link class="block px-2 py-1 font-semibold text-fg capitalize hover:underline">
-              {id}
+            <a href={`#${id}`} data-menu-link class="block px-2 py-1 font-semibold text-fg hover:underline">
+              {label}
             </a>
           </li>
         ))

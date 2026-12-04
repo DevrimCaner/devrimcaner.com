@@ -1,0 +1,44 @@
+---
+import ExternalLink from './ExternalLink.astro';
+import Icon from './Icon.astro';
+import { withBase } from '../lib/content.js';
+
+const { data } = Astro.props;
+---
+
+<section id="profile" aria-label={data.name} class="mb-16 flex flex-col items-center gap-6 text-center sm:flex-row sm:gap-10 sm:text-left">
+  <div class="aspect-square w-40 shrink-0 overflow-hidden rounded-full border-2 border-primary shadow-glow md:w-[200px]">
+    <img
+      src={withBase('profile.jpg')}
+      alt={`${data.name} profile`}
+      width="200"
+      height="200"
+      loading="eager"
+      fetchpriority="high"
+      class="block size-full object-cover"
+    />
+  </div>
+
+  <div class="min-w-0">
+    <h1 class="mb-1 text-4xl leading-[1.33334] font-bold tracking-[-0.025em] text-fg">{data.name}</h1>
+    <p class="mb-2 text-sm text-fg-2">{data.title}</p>
+    {data.bio && <p class="text-fg-2">{data.bio}</p>}
+
+    <div class="mt-4 flex justify-center gap-2 sm:justify-start">
+      {
+        data.social.linkedin && (
+          <ExternalLink href={data.social.linkedin} aria-label={`Visit ${data.name} on LinkedIn`}>
+            <Icon name="linkedin" size={30} />
+          </ExternalLink>
+        )
+      }
+      {
+        data.social.github && (
+          <ExternalLink href={data.social.github} aria-label={`Visit ${data.name} on GitHub`}>
+            <Icon name="github" size={30} />
+          </ExternalLink>
+        )
+      }
+    </div>
+  </div>
+</section>

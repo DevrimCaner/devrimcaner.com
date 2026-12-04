@@ -16,12 +16,15 @@
       "about": "About",
       "experience": "Experience",
       "projects": "Projects",
+      "certificates": "Certificates",
       "contact": "Contact"
     }
   },
   "about": {
     "heading": "About",
-    "content": "I got into technology early; games and computers sparked my curiosity long before I saw it as a career. Over time, that curiosity turned into a passion for understanding how systems work, how they can be improved, and how technology can solve real problems. \n\nWhat I enjoy most is looking at systems from end to end — understanding their architecture, automation, security, and the challenges that come with keeping them reliable. This mindset is what drives my interest in DevSecOps: building solutions where security is part of the foundation, not something added later. \n\nI’m currently expanding my cloud-native skills through hands-on projects involving AWS, Kubernetes, and Terraform. One of my personal projects is a stock-market simulation platform, where I explore scalable architectures and modern engineering practices. \n\nOutside of technology, I follow finance and trading, experiment with game design, stay active through fitness, and occasionally share what I learn through YouTube content. I’m also continuing to improve my communication skills by developing my German and maintaining my English through a local Speaking Club. \n\nI believe great engineering comes from curiosity, continuous learning, and the ability to turn complex challenges into reliable, secure, and meaningful solutions."
+    "content": "I got into technology early; games and computers sparked my curiosity long before I saw it as a career. Over time, that curiosity turned into a passion for understanding how systems work, how they can be improved, and how technology can solve real problems. \n\nWhat I enjoy most is looking at systems from end to end — understanding their architecture, automation, security, and the challenges that come with keeping them reliable. This mindset is what drives my interest in DevSecOps: building solutions where security is part of the foundation, not something added later. \n\nI’m currently expanding my cloud-native skills through hands-on projects involving AWS, Kubernetes, and Terraform. One of my personal projects is a stock-market simulation platform, where I explore scalable architectures and modern engineering practices. \n\nOutside of technology, I follow finance and trading, experiment with game design, stay active through fitness, and occasionally share what I learn through YouTube content. I’m also continuing to improve my communication skills by developing my German and maintaining my English through a local Speaking Club. \n\nI believe great engineering comes from curiosity, continuous learning, and the ability to turn complex challenges into reliable, secure, and meaningful solutions.",
+    "showMore": "Show more",
+    "showLess": "Show less"
   },
   "experience": {
     "heading": "Experience",
@@ -58,6 +61,7 @@
   },
   "projects": {
     "heading": "Projects",
+    "showAll": "Show all",
     "items": [
       {
         "id": "devops-lab-maritimetrainer",

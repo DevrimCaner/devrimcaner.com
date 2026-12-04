@@ -24,10 +24,14 @@ const schema = z.object({
       github: externalUrl.optional(),
       linkedin: externalUrl.optional(),
     }),
+    // Top navigation labels, keyed by section id (see src/lib/sections.js).
+    sections: z.record(z.string(), z.string()).optional(),
   }),
   about: z.object({
     heading: z.string(),
     content: z.string(),
+    showMore: z.string().optional(),
+    showLess: z.string().optional(),
   }),
   experience: z.object({
     heading: z.string(),
@@ -45,6 +49,7 @@ const schema = z.object({
   }),
   projects: z.object({
     heading: z.string(),
+    showAll: z.string().optional(),
     items: z.array(
       z.object({
         id: z.string(),
@@ -66,6 +71,7 @@ const schema = z.object({
           title: z.string(),
           badge: z.string(),
           verified: z.boolean(),
+          url: externalUrl.optional(),
         }),
       ),
     })
