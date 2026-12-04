@@ -7,7 +7,7 @@ const { data } = Astro.props;
 ---
 
 <section id="profile" aria-label={data.name} class="mb-16 flex flex-col items-center gap-6 text-center sm:flex-row sm:gap-10 sm:text-left">
-  <div class="aspect-square w-40 shrink-0 overflow-hidden rounded-2xl border-2 border-primary md:w-[200px]">
+  <div class="aspect-square w-40 shrink-0 overflow-hidden rounded-full border-2 border-primary md:w-[200px]">
     <img
       src={withBase('profile.jpg')}
       alt={`${data.name} profile`}

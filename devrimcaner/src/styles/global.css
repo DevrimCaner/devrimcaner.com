@@ -62,20 +62,20 @@
 /* Dark scheme (default) */
 :root.dark {
   color-scheme: dark;
-  --c-body: #0a1120;
-  --c-surface: #0f1a2e;
+  --c-body: #0b0f17;
+  --c-surface: #131925;
   --c-fg: #f0f4f8;
   --c-fg-2: #cdd7e1;
   --c-fg-3: #9fa6ad;
-  --c-line: #26344d;
+  --c-line: #252d3b;
   --c-primary: #3b82f6;
   --c-primary-hover: #60a5fa;
   --c-primary-active: #2563eb;
   --c-primary-line: #3b82f6;
   --c-link: #60a5fa;
-  --c-chip: #13284a;
+  --c-chip: #18233a;
   --c-chip-fg: #dbeafe;
-  --c-header: rgb(15 23 42 / 0.72);
+  --c-header: rgb(11 15 23 / 0.75);
   --c-focus: #60a5fa;
 }
 
@@ -110,7 +110,7 @@
 /*
  * Chips. Technology chips take their brand color from --tech (set inline
  * from src/data/tech-colors.json); the text is darkened in light mode and
- * brightened with a soft glow in dark mode so every color stays readable.
+ * brightened in dark mode so every color stays readable.
  */
 @layer components {
   .chip-tech {
@@ -124,16 +124,14 @@
     color: color-mix(in oklab, var(--tech) 80%, white);
     background-color: color-mix(in srgb, var(--tech) 14%, transparent);
     border-color: color-mix(in srgb, var(--tech) 50%, transparent);
-    box-shadow: 0 0 10px color-mix(in srgb, var(--tech) 25%, transparent);
   }
 
-  /* Certificates: Verified is solid and glowing; In Progress is a quieter
+  /* Certificates: Verified is a solid fill; In Progress is a quieter
      tinted primary blue, so Verified always reads as the stronger state. */
   .chip-verified {
     color: #022c22;
     background-color: #10b981;
     border-color: #34d399;
-    box-shadow: 0 0 12px rgb(16 185 129 / 0.45);
   }
 
   .chip-progress {
