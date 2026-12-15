@@ -1,58 +1,120 @@
 ---
-import Card from './Card.astro';
-import Description from './Description.astro';
-import ExternalLink from './ExternalLink.astro';
-import Period from './Period.astro';
+import Icon from './Icon.astro';
+import Lightbox from './Lightbox.astro';
+import ProjectCard from './ProjectCard.astro';
+import ProjectCardCompact from './ProjectCardCompact.astro';
 import SectionHeading from './SectionHeading.astro';
-import TechList from './TechList.astro';
 
-const { heading, items, showAll = 'Show all' } = Astro.props;
+// `data` is the "projects" object from src/data/<locale>.json; its optional
+// label fields (viewAll, viewDetails, openImage, ...) are passed to the cards.
+//   alternate:  zig-zag the image side on the full cards (default: off).
+//   singleOpen: accordion; opening one card's details closes the others
+//               (default: off, cards open independently).
+const { data, alternate = false, singleOpen = false } = Astro.props;
+const { heading, items, layout = 'feature', viewAll = 'View all projects', showLess = 'Show less' } = data;
+const grid = layout === 'grid';
 
-// Only the first few projects are shown until "Show all" is clicked.
-const INITIAL_COUNT = 2;
-const hasMore = items.length > INITIAL_COUNT;
+// The first INITIAL_VISIBLE projects are always shown; the rest are behind
+// the "View all projects" toggle.
+const INITIAL_VISIBLE = 2;
+const visible = items.slice(0, INITIAL_VISIBLE);
+const more = items.slice(INITIAL_VISIBLE);
+const listClass = grid ? 'grid gap-6 sm:grid-cols-2' : 'flex flex-col gap-8';
 ---
 
-<section id="projects" aria-labelledby="projects-heading" class="mb-16">
-  <SectionHeading id="projects-heading" class="mb-4">{heading}</SectionHeading>
-  <div class="flex flex-col gap-6" id="projects-list">
+<section id="projects" aria-labelledby="projects-heading" data-single-open={singleOpen ? '' : undefined} class="mb-16">
+  <SectionHeading id="projects-heading" class="mb-6">{heading}</SectionHeading>
+  <div class={listClass}>
     {
-      items.map((project, index) => (
-        <div hidden={index >= INITIAL_COUNT} data-extra={index >= INITIAL_COUNT ? '' : undefined} tabindex={index === INITIAL_COUNT ? -1 : undefined} class="outline-none">
-          <Card class="p-6">
-            <div class="flex flex-wrap justify-between gap-2">
-              {project.url ? (
-                <ExternalLink href={project.url} aria-label={`Open ${project.name}`} class="inline-flex items-center hover:underline">
-                  <h3 class="mr-2 text-lg leading-[1.33334] font-semibold text-fg">{project.name}</h3>
-                </ExternalLink>
-              ) : (
-                <h3 class="mr-2 text-lg leading-[1.33334] font-semibold text-fg">{project.name}</h3>
-              )}
-              <Period>{project.period.display}</Period>
-            </div>
-            <Description description={project.description} />
-            <TechList techs={project.techs} />
-          </Card>
-        </div>
-      ))
+      visible.map((project, index) =>
+        grid ? (
+          <ProjectCardCompact project={project} labels={data} />
+        ) : (
+          <ProjectCard project={project} labels={data} alternate={alternate && index % 2 === 1} />
+        ),
+      )
     }
   </div>
+
   {
-    hasMore && (
-      <button type="button" aria-expanded="false" aria-controls="projects-list" data-show-all class="mt-4 cursor-pointer font-semibold text-link hover:underline">
-        {showAll} ({items.length})
-      </button>
+    more.length > 0 && (
+      <>
+        {/* Collapsed: hidden (no focus, no layout). Expanding animates the
+            row height 0fr -> 1fr and the opacity (see the script below). */}
+        <div
+          id="projects-more"
+          data-more
+          hidden
+          class="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-out data-open:grid-rows-[1fr] data-open:opacity-100"
+        >
+          <div class="min-h-0 overflow-hidden">
+            <div class:list={[listClass, 'pt-8']}>
+              {more.map((project, index) =>
+                grid ? (
+                  <ProjectCardCompact project={project} labels={data} />
+                ) : (
+                  <ProjectCard project={project} labels={data} alternate={alternate && (index + INITIAL_VISIBLE) % 2 === 1} />
+                ),
+              )}
+            </div>
+          </div>
+        </div>
+        <button
+          type="button"
+          data-projects-toggle
+          aria-expanded="false"
+          aria-controls="projects-more"
+          data-label-more={`${viewAll} (${items.length})`}
+          data-label-less={showLess}
+          class="mx-auto mt-8 flex cursor-pointer items-center gap-2 rounded-lg border border-line px-4 py-2 text-sm font-semibold text-fg-2 transition hover:border-fg-3 hover:text-fg dark:border-white/15"
+        >
+          <span data-label>{`${viewAll} (${items.length})`}</span>
+          <Icon name="chevronDown" size={16} class="transition-transform duration-300" />
+        </button>
+      </>
     )
   }
 </section>
 
+{items.some((project) => project.images?.length) && <Lightbox closeLabel={data.closeImage} previousLabel={data.previousImage} nextLabel={data.nextImage} />}
+
 <script>
-  const button = document.querySelector('[data-show-all]');
-  button?.addEventListener('click', () => {
-    const extras = document.querySelectorAll('#projects-list [data-extra]');
-    extras.forEach((item) => (item.hidden = false));
-    button.hidden = true;
-    // Move focus to the first newly revealed project.
-    extras[0]?.focus({ preventScroll: true });
-  });
+  const toggle = document.querySelector('[data-projects-toggle]');
+  const panel = document.getElementById('projects-more');
+
+  if (toggle && panel) {
+    const inner = panel.firstElementChild;
+    const label = toggle.querySelector('[data-label]');
+    const chevron = toggle.querySelector('svg');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const DURATION = 300; // matches duration-300 above
+    let timer;
+
+    const setOpen = (open) => {
+      clearTimeout(timer);
+      toggle.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? toggle.dataset.labelLess : toggle.dataset.labelMore;
+      chevron.style.transform = open ? 'rotate(180deg)' : '';
+      const wait = reducedMotion.matches ? 0 : DURATION;
+
+      if (open) {
+        panel.hidden = false;
+        panel.inert = false;
+        inner.style.overflow = 'hidden';
+        panel.offsetHeight; // apply the collapsed state before animating
+        panel.toggleAttribute('data-open', true);
+        // Let card shadows / hover lift show once the animation is done.
+        timer = setTimeout(() => (inner.style.overflow = ''), wait);
+      } else {
+        inner.style.overflow = 'hidden';
+        panel.inert = true; // not focusable while collapsing
+        panel.toggleAttribute('data-open', false);
+        timer = setTimeout(() => (panel.hidden = true), wait);
+        // Bring the reader back to the section they were browsing.
+        document.getElementById('projects').scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      }
+    };
+
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  }
 </script>

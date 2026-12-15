@@ -148,6 +148,12 @@
   }
 }
 
+/* Soft blue glow behind project screenshots (only as large as the padded
+   gallery panel), so dark screenshots stand out from the dark card. */
+.project-glow {
+  background: radial-gradient(ellipse 75% 70% at 50% 45%, color-mix(in srgb, var(--c-primary) 20%, transparent), transparent 80%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

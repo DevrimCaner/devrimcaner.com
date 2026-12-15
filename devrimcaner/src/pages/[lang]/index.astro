@@ -8,6 +8,7 @@ import Projects from '../../components/Projects.astro';
 import ScrollToTop from '../../components/ScrollToTop.astro';
 import Profile from '../../components/Profile.astro';
 import { getContent, locales, withBase } from '../../lib/content.js';
+import { container } from '../../lib/layout.js';
 
 export function getStaticPaths() {
   return locales.map(({ code }) => ({ params: { lang: code } }));
@@ -36,10 +37,10 @@ const ogLocaleAlternates = locales.filter((item) => item.code !== lang).map((ite
 >
   <Header locale={lang} navigation={data.navigation} />
 
-  <main id="main-content" class="mx-auto min-h-screen max-w-4xl px-6 py-12 md:px-12">
+  <main id="main-content" class:list={[container, 'min-h-screen py-12']}>
     <Profile data={data.navigation} />
     <About data={data.about} />
-    <Projects heading={data.projects.heading} items={data.projects.items} showAll={data.projects.showAll} />
+    <Projects data={data.projects} />
     <Certificates data={data.certificates} />
     <Experience heading={data.experience.heading} items={data.experience.items} />
   </main>

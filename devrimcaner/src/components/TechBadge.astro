@@ -1,0 +1,12 @@
+---
+import Chip from './Chip.astro';
+import { getTechColor } from '../lib/content.js';
+
+// The one technology badge used everywhere (Experience and Projects, through
+// TechList), so they always look the same. Colors come from
+// src/data/tech-colors.json; technologies without an entry use the primary.
+//   muted: gray variant of the same badge, for the "+N" overflow chip.
+const { tech, muted = false, ...rest } = Astro.props;
+---
+
+<Chip color={muted ? 'var(--c-fg-3)' : getTechColor(tech)} {...rest}><slot>{tech}</slot></Chip>

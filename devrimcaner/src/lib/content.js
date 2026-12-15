@@ -52,17 +52,58 @@ const schema = z.object({
   }),
   projects: z.object({
     heading: z.string(),
-    showAll: z.string().optional(),
+    // "feature" (default): full cards with gallery, alternating sides on wide
+    // screens. "grid": compact 2-column cards (cover, title, summary, tags).
+    layout: z.enum(['feature', 'grid']).optional(),
     items: z.array(
       z.object({
         id: z.string(),
         name: z.string(),
-        description,
-        url: externalUrl.optional(),
+        // Shown under the name as "@ Company"; linked when companyUrl is set.
+        company: z.string().optional(),
+        companyUrl: externalUrl.optional(),
+        // Meta row: "<period> · <role> · <context>", e.g. "2025 · Backend / DevOps · Solo project".
         period: z.object({ display: z.string() }),
+        role: z.string().optional(),
+        context: z.string().optional(),
+        // Card: a 1-2 sentence summary (defaults to the first point of
+        // details). The card's expandable "View details" panel shows details,
+        // highlights and metrics.
+        summary: z.string().optional(),
+        highlights: z.array(z.string()).optional(),
+        // Full text (a paragraph or a list of points).
+        details: description,
+        // Small stat boxes, e.g. { "value": "400+", "label": "ship-based servers" }.
+        metrics: z.array(z.object({ value: z.string(), label: z.string() })).optional(),
         techs: z.array(z.string()),
+        // Screenshots: none, one, or several. Each is a path in public/, an
+        // http(s) URL, or { src, alt }.
+        images: z.array(z.union([z.string(), z.object({ src: z.string(), alt: z.string().optional() })])).optional(),
+        // Optional links (shown in the card's details panel, or in the card
+        // footer when there is no panel); each renders only when set.
+        links: z
+          .object({
+            demo: externalUrl.optional(),
+            github: externalUrl.optional(),
+          })
+          .optional(),
+        // Not publicly reachable: shows a "Private network" badge instead of links.
+        private: z.boolean().optional(),
       }),
     ),
+    // Labels (all optional, English defaults in the components).
+    viewAll: z.string().optional(),
+    showLess: z.string().optional(),
+    viewDetails: z.string().optional(),
+    hideDetails: z.string().optional(),
+    liveDemo: z.string().optional(),
+    sourceCode: z.string().optional(),
+    privateNetwork: z.string().optional(),
+    highlightsHeading: z.string().optional(),
+    openImage: z.string().optional(),
+    closeImage: z.string().optional(),
+    previousImage: z.string().optional(),
+    nextImage: z.string().optional(),
   }),
   certificates: z
     .object({

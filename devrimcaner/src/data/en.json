@@ -63,51 +63,83 @@
   },
   "projects": {
     "heading": "Projects",
-    "showAll": "Show all",
+    "openImage": "Open larger image",
+    "closeImage": "Close",
+    "previousImage": "Previous image",
+    "nextImage": "Next image",
+    "viewAll": "View all projects",
+    "showLess": "Show less",
+    "viewDetails": "View details",
+    "hideDetails": "Hide details",
+    "liveDemo": "Live demo",
+    "sourceCode": "Source code",
+    "privateNetwork": "Private network",
+    "highlightsHeading": "Highlights",
     "items": [
       {
         "id": "devops-lab-maritimetrainer",
-        "name": "DevOps Lab @ Maritimetrainer",
-        "description": [
+        "name": "DevOps Lab",
+        "company": "Maritimetrainer",
+        "companyUrl": "https://maritimetrainer.com/",
+        "role": "Backend / DevOps",
+        "context": "Solo project",
+        "private": true,
+        "metrics": [
+          { "value": "400+", "label": "ship-based servers" },
+          { "value": "YubiKey", "label": "two-factor access" },
+          { "value": "3", "label": "architecture iterations" }
+        ],
+        "images": [
+          { "src": "/projects/devops-lab/dashboard.svg", "alt": "DevOps Lab dashboard with fleet status and backup throughput" },
+          { "src": "/projects/devops-lab/backups.svg", "alt": "DevOps Lab backups table with per-server status" },
+          { "src": "/projects/devops-lab/monitoring.svg", "alt": "DevOps Lab monitoring view with disk usage and resource charts" }
+        ],
+        "summary": "A backup and monitoring platform for ship-based servers that can't count on a stable internet connection.",
+        "highlights": [
+          "Backups and live telemetry for 400+ ship-based servers",
+          "Grew from a CSV script to Django + PostgreSQL",
+          "Private-network access secured with YubiKey 2FA"
+        ],
+        "details": [
           "Ship-based training servers rarely have reliable internet, so the standard backup automation that worked fine for our always-online systems just didn't apply. So I set out to fix that.",
           "It started small: a Python script reading and backing up data stored in CSV files (originally just called 'autobackup'). As the need grew, I moved it to SQLite with Flask for something more manageable, and eventually rebuilt it on Django with PostgreSQL for a cleaner MVC structure and better I/O performance.",
           "What began as a simple backup script grew into a full platform that also pulls real-time telemetry — disk usage, maintenance status — from every server it touches.",
           "It's secured behind a private network with YubiKey two-factor authentication, and manages backups and monitoring for 400+ ship-based servers.",
           "Along the way I picked up real depth in remote server operations with Bash, containerizing an application with Docker, working across Python frameworks, and running PostgreSQL in production."
         ],
-        "url": "https://maritimetrainer.com/",
         "period": { "display": "2025" },
         "techs": ["Python", "PostgreSQL", "Docker", "Bash"]
       },
       {
         "id": "sizechecker-niobehosting",
-        "name": "SizeChecker @ Niobe Hosting",
-        "description": [
+        "name": "SizeChecker",
+        "company": "Niobe Hosting",
+        "companyUrl": "https://www.niobehosting.com/",
+        "details": [
           "Niobe Hosting's mail servers ran on IceWarp, and the tool that used to track reseller mail usage had been broken for 2-3 years after an infrastructure change — nobody had managed to get it working again.",
           "I decided to fix it myself, building a C# Windows Service to pull usage data directly and a PHP/JavaScript/MySQL interface to display it.",
           "The trickiest part was reliability: making sure the service would survive a server restart and keep running unattended.",
           "Once it was live, the impact went beyond the technical fix — the usage data it surfaced showed some customers using far more than any existing package allowed, which led the company to introduce a new 1TB service tier. More than 20 resellers ended up upgrading their plans.",
           "It was a good early lesson in how a self-built tool can create real business impact, not just solve a technical problem."
         ],
-        "url": "https://www.niobehosting.com/",
         "period": { "display": "Mar 2023" },
         "techs": ["C#", "PHP", "JavaScript", "MySQL"]
       },
       {
         "id": "backlogger50",
         "name": "BackLogger50",
-        "description": [
+        "details": [
           "My capstone project for Harvard's CS50x. I wanted something close to my own interests to stay motivated through to the finish line, so I built a web app for tracking a video game backlog — what you own, what you've finished, and what's still waiting.",
           "I picked ReactJS over Vue or Angular specifically to get real hands-on time with a modern, in-demand framework, paired with a PHP backend I could host easily. Game data comes from the IGDB API (Twitch/Amazon)"
         ],
-        "url": "https://github.com/DevrimCaner/BackLogger50",
+        "links": { "github": "https://github.com/DevrimCaner/BackLogger50" },
         "period": { "display": "Oct 2023" },
         "techs": ["JavaScript", "PHP", "MySQL"]
       },
       {
         "id": "ecbus-net",
         "name": "Ecbus.net",
-        "description": [
+        "details": [
           "A bus tracking and management system, built with a teammate — a step up from a typical CMS-style project, closer to a real operational tool.",
           "We both knew PHP well and it made hosting simple, so that's what we built on, with JavaScript on the frontend. My teammate handled the on-bus software; I worked on the backend data processing and the map-based display, pulling in Google Maps tooling for accurate location tracking.",
           "One of the trickier problems was geometry, not code: figuring out whether a bus's live position fell inside a shape a user had drawn on the map. The system ended up in use by two bus companies across nearly 70 vehicles."
@@ -118,14 +150,14 @@
       {
         "id": "personal-professional-websites",
         "name": "Personal & Professional Websites",
-        "description": "A run of freelance work, usually with PHP and MySQL since they're easy to host affordably. Simple, practical content-managed sites rather than anything flashy. It's where I really deepened my PHP and JavaScript skills, including for \"avcimakina.com.tr\" and \"eayk.org\".",
+        "details": "A run of freelance work, usually with PHP and MySQL since they're easy to host affordably. Simple, practical content-managed sites rather than anything flashy. It's where I really deepened my PHP and JavaScript skills, including for \"avcimakina.com.tr\" and \"eayk.org\".",
         "period": { "display": "2020 - 2021" },
         "techs": ["PHP", "MySQL", "JavaScript", "HTML & CSS"]
       },
       {
         "id": "edge-of-coin",
         "name": "Edge of Coin",
-        "description": "My first go, and my first fully published app — I still have a soft spot for it. It came from a simple game idea I thought was fun and a little different at the time, built in Unity for mobile compatibility. Android has moved on since 2017 and it's not really playable anymore, but building, publishing to a store, and versioning a real product for the first time taught me a lot that's stuck with me since.",
+        "details": "My first go, and my first fully published app — I still have a soft spot for it. It came from a simple game idea I thought was fun and a little different at the time, built in Unity for mobile compatibility. Android has moved on since 2017 and it's not really playable anymore, but building, publishing to a store, and versioning a real product for the first time taught me a lot that's stuck with me since.",
         "period": { "display": "Oct 2017" },
         "techs": ["Unity", "C#"]
       }

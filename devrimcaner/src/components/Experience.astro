@@ -6,21 +6,14 @@ import Icon from './Icon.astro';
 import Period from './Period.astro';
 import SectionHeading from './SectionHeading.astro';
 import TechList from './TechList.astro';
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
-import { withBase } from '../lib/content.js';
+import { imageExists, imageUrl } from '../lib/images.js';
 
 const { heading, items } = Astro.props;
 
 // Company logo from the JSON "image" field. Local paths must exist in
 // public/; a missing field or file falls back to the default picture.
 const DEFAULT_IMAGE = '/company-default.svg';
-const logoSrc = (image) => {
-  if (/^https?:\/\//.test(image ?? '')) return image;
-  const exists = image && existsSync(join(process.cwd(), 'public', image));
-  if (image && !exists) console.warn(`[experience] Image not found in public/: ${image}, using ${DEFAULT_IMAGE}`);
-  return withBase(exists ? image : DEFAULT_IMAGE);
-};
+const logoSrc = (image) => imageUrl(imageExists(image, 'experience') ? image : DEFAULT_IMAGE);
 ---
 
 <section id="experience" aria-labelledby="experience-heading" class="mb-16">

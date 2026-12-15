@@ -63,51 +63,83 @@
   },
   "projects": {
     "heading": "Projeler",
-    "showAll": "Tümünü göster",
+    "openImage": "Görseli büyüt",
+    "closeImage": "Kapat",
+    "previousImage": "Önceki görsel",
+    "nextImage": "Sonraki görsel",
+    "viewAll": "Tüm projeleri gör",
+    "showLess": "Daha az göster",
+    "viewDetails": "Detayları gör",
+    "hideDetails": "Detayları gizle",
+    "liveDemo": "Canlı demo",
+    "sourceCode": "Kaynak kodu",
+    "privateNetwork": "Özel ağ",
+    "highlightsHeading": "Öne çıkanlar",
     "items": [
       {
         "id": "devops-lab-maritimetrainer",
-        "name": "DevOps Lab @ Maritimetrainer",
-        "description": [
+        "name": "DevOps Lab",
+        "company": "Maritimetrainer",
+        "companyUrl": "https://maritimetrainer.com/",
+        "role": "Backend / DevOps",
+        "context": "Bireysel proje",
+        "private": true,
+        "metrics": [
+          { "value": "400+", "label": "gemi tabanlı sunucu" },
+          { "value": "YubiKey", "label": "iki faktörlü erişim" },
+          { "value": "3", "label": "mimari aşama" }
+        ],
+        "images": [
+          { "src": "/projects/devops-lab/dashboard.svg", "alt": "DevOps Lab kontrol paneli: filo durumu ve yedekleme hızı" },
+          { "src": "/projects/devops-lab/backups.svg", "alt": "DevOps Lab yedekleme tablosu ve sunucu durumları" },
+          { "src": "/projects/devops-lab/monitoring.svg", "alt": "DevOps Lab izleme ekranı: disk kullanımı ve kaynak grafikleri" }
+        ],
+        "summary": "Kararlı bir internet bağlantısına güvenemeyen gemi sunucuları için yedekleme ve izleme platformu.",
+        "highlights": [
+          "400+ gemi sunucusu için yedekleme ve canlı izleme",
+          "Bir CSV betiğinden Django + PostgreSQL'e evrildi",
+          "YubiKey 2FA ile korunan özel ağ erişimi"
+        ],
+        "details": [
           "Gemi üzerindeki eğitim sunucularında genellikle güvenilir bir internet bağlantısı bulunmuyordu; bu nedenle sürekli çevrimiçi sistemlerimiz için sorunsuz çalışan standart yedekleme otomasyonu bu ortamlar için uygun değildi. Bu problemi çözmek için çalışmaya başladım.",
           "Proje küçük bir Python scripti ile başladı: CSV dosyalarında saklanan verileri okuyup yedekleyen basit bir yapıydı (ilk adıyla sadece 'autobackup'). İhtiyaçlar arttıkça daha yönetilebilir bir yapı için SQLite ve Flask kullanımına geçtim; sonrasında ise daha temiz bir MVC mimarisi ve daha iyi I/O performansı elde etmek amacıyla sistemi Django ve PostgreSQL üzerine yeniden geliştirdim.",
           "Basit bir yedekleme scripti olarak başlayan proje, zamanla dokunduğu her sunucudan gerçek zamanlı telemetri verileri — disk kullanımı ve bakım durumu gibi bilgiler — toplayabilen kapsamlı bir platforma dönüştü.",
           "Platform, özel bir ağ yapısı ve YubiKey iki faktörlü kimlik doğrulama ile güvence altına alındı; 400'den fazla gemi üzerindeki sunucunun yedekleme ve izleme süreçlerini yönetir hale geldi.",
           "Bu süreç boyunca Bash ile uzak sunucu operasyonları konusunda derinlemesine deneyim kazandım, Docker ile uygulama konteynerleştirme süreçlerinde çalıştım, farklı Python frameworkleri üzerinde geliştirme yaptım ve PostgreSQL'i üretim ortamında yönettim."
         ],
-        "url": "https://maritimetrainer.com/",
         "period": { "display": "2025" },
         "techs": ["Python", "PostgreSQL", "Docker", "Bash"]
       },
       {
         "id": "sizechecker-niobehosting",
-        "name": "SizeChecker @ Niobe Hosting",
-        "description": [
+        "name": "SizeChecker",
+        "company": "Niobe Hosting",
+        "companyUrl": "https://www.niobehosting.com/",
+        "details": [
           "Niobe Hosting'in mail sunucuları IceWarp üzerinde çalışıyordu ve reseller mail kullanımını takip eden araç, bir altyapı değişikliğinin ardından 2-3 yıldır bozuktu — kimse yeniden çalışır hale getirememişti.",
           "Bunu kendim düzeltmeye karar verdim: kullanım verisini doğrudan çeken bir C# Windows Service ve bunu görüntüleyen bir PHP/JavaScript/MySQL arayüzü geliştirdim.",
           "Güvenilirlik zorlu kısımlardan biriydi, servisin bir sunucu yeniden başlatmasından sonra sorunsuz çalışmasını sağlamak gerekiyordu.",
           "Yayına alındıktan sonra etkisi teknik düzeltmenin ötesine geçti — ortaya çıkardığı kullanım verisi bazı müşterilerin mevcut hiçbir paketin izin vermediği kadar fazla kullanım yaptığını gösterdi ve bu da şirketin yeni bir 1TB paket katmanı sunmasına yol açtı. 20'den fazla reseller planını yükseltti.",
           "Kendi geliştirdiğin bir aracın sadece teknik bir sorunu çözmekle kalmayıp gerçek bir iş etkisi de yaratabileceğine dair güzel bir projeydi."
         ],
-        "url": "https://www.niobehosting.com/",
         "period": { "display": "Mar 2023" },
         "techs": ["C#", "PHP", "JavaScript", "MySQL"]
       },
       {
         "id": "backlogger50",
         "name": "BackLogger50",
-        "description": [
+        "details": [
           "Harvard'ın CS50x dersi için bitirme projem. Sona kadar motivasyonumu korumak için kendi ilgi alanlarıma yakın bir şey seçmek istedim. Sahip olunan, bitirilen ve hâlâ bekleyen oyunları takip eden bir web uygulaması geliştirdim.",
           "Modern ve talep gören bir framework'te gerçek anlamda deneyim kazanmak için Vue ya da Angular yerine bilinçli olarak ReactJS'i seçtim; bunu kolayca barındırabileceğim bir PHP backend ile eşleştirdim. Oyun verileri ise IGDB API'sinden (Twitch/Amazon) geliyor."
         ],
-        "url": "https://github.com/DevrimCaner/BackLogger50",
+        "links": { "github": "https://github.com/DevrimCaner/BackLogger50" },
         "period": { "display": "Eki 2023" },
         "techs": ["JavaScript", "PHP", "MySQL"]
       },
       {
         "id": "ecbus-net",
         "name": "Ecbus.net",
-        "description": [
+        "details": [
           "Bir takım arkadaşımla birlikte geliştirdiğimiz bir otobüs takip ve yönetim sistemi — tipik bir CMS projesinden ziyade gerçek bir operasyonel araca daha yakındı.",
           "İkimiz de PHP'yi iyi biliyorduk ve barındırmayı kolaylaştırdığı için onun üzerine, frontend'de de JavaScript kullanarak inşa ettik. Takım arkadaşım otobüs üzerindeki yazılımı üstlendi, ben de backend veri işleme ve harita tabanlı görüntüleme üzerinde çalıştım. Doğru konum takibi için Google Maps araçlarından yararlanılı.",
           "En zorlu problemlerden biri kod değil geometriydi: bir otobüsün canlı konumunun bir kullanıcının harita üzerinde çizdiği bir şeklin içine düşüp düşmediğini belirlenmesi gerekiyordu. Sistem sonunda iki otobüs şirketinde, yaklaşık 70 araçta kullanıma girdi."
@@ -118,14 +150,14 @@
       {
         "id": "personal-professional-websites",
         "name": "Kişisel & Profesyonel Web Siteleri",
-        "description": "Genellikle PHP ve MySQL kullanarak, uygun fiyatlı ve kolay barındırılabilen platformlarda freelance işler yürüttüm. Gösterişli siteler yerine, basit ve pratik içerik yönetimli siteler tasarladım. Bunlara, \"avcimakina.com.tr\" ve \"eayk.org\" gibi siteler de dahildi, PHP ve JavaScript becerilerimi bu projelerle bir üst noktaya taşıdım.",
+        "details": "Genellikle PHP ve MySQL kullanarak, uygun fiyatlı ve kolay barındırılabilen platformlarda freelance işler yürüttüm. Gösterişli siteler yerine, basit ve pratik içerik yönetimli siteler tasarladım. Bunlara, \"avcimakina.com.tr\" ve \"eayk.org\" gibi siteler de dahildi, PHP ve JavaScript becerilerimi bu projelerle bir üst noktaya taşıdım.",
         "period": { "display": "2020 - 2021" },
         "techs": ["PHP", "MySQL", "JavaScript", "HTML & CSS"]
       },
       {
         "id": "edge-of-coin",
         "name": "Edge of Coin",
-        "description": "İlk tam anlamıyla yayımlanan uygulamam — ona hâlâ ayrı bir yerim var. O dönem eğlenceli ve biraz farklı bulduğum basit bir oyun fikrinden doğdu, mobil uyumluluk için Unity ile geliştirildi. Android 2017'den bu yana çok değişti ve artık pek oynanabilir değil, ama gerçek bir ürünü inşa etmek, bir mağazaya yayımlamak ve versiyonlamak bana o zamandan beri işime yarayan çok şey öğretti.",
+        "details": "İlk tam anlamıyla yayımlanan uygulamam — ona hâlâ ayrı bir yerim var. O dönem eğlenceli ve biraz farklı bulduğum basit bir oyun fikrinden doğdu, mobil uyumluluk için Unity ile geliştirildi. Android 2017'den bu yana çok değişti ve artık pek oynanabilir değil, ama gerçek bir ürünü inşa etmek, bir mağazaya yayımlamak ve versiyonlamak bana o zamandan beri işime yarayan çok şey öğretti.",
         "period": { "display": "Eki 2017" },
         "techs": ["Unity", "C#"]
       }

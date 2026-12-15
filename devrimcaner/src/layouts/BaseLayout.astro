@@ -71,8 +71,9 @@ const image = new URL('profile.jpg', Astro.site).href;
     <slot name="head" />
     <noscript>
       <style>
-        html [data-preview], html [data-collapse], html [data-show-all] { display: none !important; }
-        html [data-full][hidden], html [data-extra][hidden] { display: block !important; }
+        html [data-preview], html [data-collapse], html [data-projects-toggle], html [data-details-toggle] { display: none !important; }
+        html [data-full][hidden] { display: block !important; }
+        html [data-more][hidden], html [data-details][hidden] { display: grid !important; grid-template-rows: 1fr !important; opacity: 1 !important; }
       </style>
     </noscript>
   </head>
