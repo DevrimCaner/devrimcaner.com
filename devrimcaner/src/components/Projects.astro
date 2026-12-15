@@ -1,9 +1,9 @@
 ---
-import Icon from './Icon.astro';
 import Lightbox from './Lightbox.astro';
 import ProjectCard from './ProjectCard.astro';
 import ProjectCardCompact from './ProjectCardCompact.astro';
 import SectionHeading from './SectionHeading.astro';
+import ShowMore from './ShowMore.astro';
 
 // `data` is the "projects" object from src/data/<locale>.json; its optional
 // label fields (viewAll, viewDetails, openImage, ...) are passed to the cards.
@@ -15,7 +15,7 @@ const { heading, items, layout = 'feature', viewAll = 'View all projects', showL
 const grid = layout === 'grid';
 
 // The first INITIAL_VISIBLE projects are always shown; the rest are behind
-// the "View all projects" toggle.
+// the "View all projects" toggle (ShowMore).
 const INITIAL_VISIBLE = 2;
 const visible = items.slice(0, INITIAL_VISIBLE);
 const more = items.slice(INITIAL_VISIBLE);
@@ -38,83 +38,18 @@ const listClass = grid ? 'grid gap-6 sm:grid-cols-2' : 'flex flex-col gap-8';
 
   {
     more.length > 0 && (
-      <>
-        {/* Collapsed: hidden (no focus, no layout). Expanding animates the
-            row height 0fr -> 1fr and the opacity (see the script below). */}
-        <div
-          id="projects-more"
-          data-more
-          hidden
-          class="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-out data-open:grid-rows-[1fr] data-open:opacity-100"
-        >
-          <div class="min-h-0 overflow-hidden">
-            <div class:list={[listClass, 'pt-8']}>
-              {more.map((project, index) =>
-                grid ? (
-                  <ProjectCardCompact project={project} labels={data} />
-                ) : (
-                  <ProjectCard project={project} labels={data} alternate={alternate && (index + INITIAL_VISIBLE) % 2 === 1} />
-                ),
-              )}
-            </div>
-          </div>
-        </div>
-        <button
-          type="button"
-          data-projects-toggle
-          aria-expanded="false"
-          aria-controls="projects-more"
-          data-label-more={`${viewAll} (${items.length})`}
-          data-label-less={showLess}
-          class="mx-auto mt-8 flex cursor-pointer items-center gap-2 rounded-lg border border-line px-4 py-2 text-sm font-semibold text-fg-2 transition hover:border-fg-3 hover:text-fg dark:border-white/15"
-        >
-          <span data-label>{`${viewAll} (${items.length})`}</span>
-          <Icon name="chevronDown" size={16} class="transition-transform duration-300" />
-        </button>
-      </>
+      <ShowMore id="projects-more" section="projects" labelMore={`${viewAll} (${items.length})`} labelLess={showLess} class:list={[listClass, 'pt-8']}>
+        {more.map((project, index) =>
+          grid ? (
+            <ProjectCardCompact project={project} labels={data} />
+          ) : (
+            <ProjectCard project={project} labels={data} alternate={alternate && (index + INITIAL_VISIBLE) % 2 === 1} />
+          ),
+        )}
+      </ShowMore>
     )
   }
 </section>
 
 {items.some((project) => project.images?.length) && <Lightbox closeLabel={data.closeImage} previousLabel={data.previousImage} nextLabel={data.nextImage} />}
 
-<script>
-  const toggle = document.querySelector('[data-projects-toggle]');
-  const panel = document.getElementById('projects-more');
-
-  if (toggle && panel) {
-    const inner = panel.firstElementChild;
-    const label = toggle.querySelector('[data-label]');
-    const chevron = toggle.querySelector('svg');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const DURATION = 300; // matches duration-300 above
-    let timer;
-
-    const setOpen = (open) => {
-      clearTimeout(timer);
-      toggle.setAttribute('aria-expanded', String(open));
-      label.textContent = open ? toggle.dataset.labelLess : toggle.dataset.labelMore;
-      chevron.style.transform = open ? 'rotate(180deg)' : '';
-      const wait = reducedMotion.matches ? 0 : DURATION;
-
-      if (open) {
-        panel.hidden = false;
-        panel.inert = false;
-        inner.style.overflow = 'hidden';
-        panel.offsetHeight; // apply the collapsed state before animating
-        panel.toggleAttribute('data-open', true);
-        // Let card shadows / hover lift show once the animation is done.
-        timer = setTimeout(() => (inner.style.overflow = ''), wait);
-      } else {
-        inner.style.overflow = 'hidden';
-        panel.inert = true; // not focusable while collapsing
-        panel.toggleAttribute('data-open', false);
-        timer = setTimeout(() => (panel.hidden = true), wait);
-        // Bring the reader back to the section they were browsing.
-        document.getElementById('projects').scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
-      }
-    };
-
-    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
-  }
-</script>

@@ -125,27 +125,6 @@
     background-color: color-mix(in srgb, var(--tech) 14%, transparent);
     border-color: color-mix(in srgb, var(--tech) 50%, transparent);
   }
-
-  /* Certificates: both states use the primary blue. Verified is the filled
-     version (solid primary, white text and seal icon); In Progress is the
-     outlined, tinted version, so Verified always reads as the stronger state. */
-  /* The border stays (transparent) so both pills are exactly the same size. */
-  .chip-verified {
-    color: #ffffff;
-    background-color: var(--c-primary);
-    border-color: transparent;
-  }
-
-  /* Dark mode: a slightly deeper primary keeps white text readable (AA). */
-  .dark .chip-verified {
-    background-color: var(--c-primary-active);
-  }
-
-  .chip-progress {
-    color: var(--c-link);
-    background-color: color-mix(in srgb, var(--c-primary-line) 12%, transparent);
-    border-color: color-mix(in srgb, var(--c-primary-line) 45%, transparent);
-  }
 }
 
 /* Soft blue glow behind project screenshots (only as large as the padded

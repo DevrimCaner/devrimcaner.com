@@ -11,6 +11,9 @@ import techColorsJson from '../data/tech-colors.json';
 const description = z.union([z.string(), z.array(z.string())]);
 const externalUrl = z.url({ protocol: /^https?$/ });
 
+// Dates written as "2025-08" (month) or "2025" (year only).
+const monthOrYear = z.string().regex(/^\d{4}(-(0[1-9]|1[0-2]))?$/, 'use "YYYY-MM" or "YYYY"');
+
 const schema = z.object({
   meta: z.object({
     title: z.string(),
@@ -27,6 +30,20 @@ const schema = z.object({
     }),
     // Top navigation labels, keyed by section id (see src/lib/sections.js).
     sections: z.record(z.string(), z.string()).optional(),
+    // Navbar labels (aria-labels etc.); English defaults in the components.
+    labels: z
+      .object({
+        sectionsNav: z.string().optional(),
+        openMenu: z.string().optional(),
+        closeMenu: z.string().optional(),
+        mobileNav: z.string().optional(),
+        language: z.string().optional(),
+        switchToLight: z.string().optional(),
+        switchToDark: z.string().optional(),
+      })
+      .optional(),
+    // Language names for the language picker, keyed by locale code.
+    languageNames: z.record(z.string(), z.string()).optional(),
   }),
   about: z.object({
     heading: z.string(),
@@ -108,14 +125,37 @@ const schema = z.object({
   certificates: z
     .object({
       heading: z.string(),
-      verifiedLabel: z.string(),
-      completedLabel: z.string(),
+      // Labels (all optional, English defaults in Certificates.astro).
+      verified: z.string().optional(),
+      inProgress: z.string().optional(),
+      expired: z.string().optional(),
+      issued: z.string().optional(),
+      expected: z.string().optional(),
+      credentialId: z.string().optional(),
+      viewCredential: z.string().optional(),
+      viewAll: z.string().optional(),
+      showLess: z.string().optional(),
+      // Sorted by `order` if given, otherwise verified first, then in
+      // progress, then expired; newest first within each status.
       items: z.array(
         z.object({
-          title: z.string(),
-          badge: z.string(),
-          verified: z.boolean(),
-          url: externalUrl.optional(),
+          id: z.string(),
+          name: z.string(),
+          issuer: z.string().optional(),
+          // Path in public/ or a URL; shown in a fixed square tile.
+          logo: z.string(),
+          logoAlt: z.string().optional(),
+          // Logo tile: "dark" (default), "light" (solid light tile for grey /
+          // dark / low-contrast logos) or "none" (no tile).
+          logoBg: z.enum(['dark', 'light', 'none']).optional(),
+          // "YYYY-MM" or "YYYY".
+          issuedAt: monthOrYear.optional(),
+          expectedDate: monthOrYear.optional(),
+          status: z.enum(['verified', 'in-progress', 'expired']),
+          credentialId: z.string().optional(),
+          // Makes the whole card a link (new tab).
+          verifyUrl: externalUrl.optional(),
+          order: z.number().optional(),
         }),
       ),
     })

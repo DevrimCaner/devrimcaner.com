@@ -3,6 +3,7 @@ import Icon from './Icon.astro';
 import ProjectGallery from './ProjectGallery.astro';
 import TechList from './TechList.astro';
 import { imageExists } from '../lib/images.js';
+import { cardHover, cardSurface } from '../lib/layout.js';
 import { projectMeta, projectText } from '../lib/projects.js';
 
 // Project card. Same template for every project (see the "projects" schema
@@ -56,7 +57,9 @@ const linkClass = 'inline-flex items-center gap-1.5 text-sm font-medium text-fg-
   id={project.id}
   data-media={hasImages ? '' : undefined}
   class:list={[
-    'group/card overflow-hidden rounded-2xl border border-line bg-surface transition duration-200 ease-out hover:shadow-lg hover:shadow-black/10 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-white/20 dark:hover:shadow-black/40',
+    'group/card overflow-hidden',
+    cardSurface,
+    cardHover,
     'md:data-[media]:grid md:data-[media]:items-start',
     alternate ? 'md:data-[media]:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]' : 'md:data-[media]:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]',
   ]}
@@ -255,11 +258,12 @@ const linkClass = 'inline-flex items-center gap-1.5 text-sm font-medium text-fg-
   // A link to #<project-id> opens that card's details on load. Runs after
   // every page script, so the "View all projects" toggle is ready.
   const openFromHash = () => {
-    const target = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
     const toggle = target?.matches('article') && target.querySelector('[data-details-toggle]');
     if (!toggle) return;
     // Reveal the project first if it is behind "View all projects".
-    if (target.closest('[data-more]')?.hidden) document.querySelector('[data-projects-toggle]')?.click();
+    const more = target.closest('[data-more]');
+    if (more?.hidden) document.querySelector(`[data-more-toggle][aria-controls="${more.id}"]`)?.click();
     setters.get(toggle)(true);
     target.scrollIntoView({ block: 'start' });
   };

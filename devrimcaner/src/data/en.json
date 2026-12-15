@@ -18,7 +18,17 @@
       "projects": "Projects",
       "certificates": "Certificates",
       "contact": "Contact"
-    }
+    },
+    "labels": {
+      "sectionsNav": "Sections",
+      "openMenu": "Open navigation menu",
+      "closeMenu": "Close navigation menu",
+      "mobileNav": "Navigation menu",
+      "language": "Language",
+      "switchToLight": "Switch to light theme",
+      "switchToDark": "Switch to dark theme"
+    },
+    "languageNames": { "en": "English", "tr": "Türkçe" }
   },
   "about": {
     "heading": "About",
@@ -165,31 +175,50 @@
   },
   "certificates": {
     "heading": "Certificates",
-    "verifiedLabel": "Verified",
-    "completedLabel": "In Progress",
+    "verified": "Verified",
+    "inProgress": "In progress",
+    "expired": "Expired",
+    "issued": "Issued",
+    "expected": "Expected",
+    "credentialId": "Credential ID",
+    "viewCredential": "View credential",
+    "viewAll": "View all certificates",
+    "showLess": "Show less",
     "items": [
       {
-        "title": "Harvard CS50x",
-        "badge": "/certificates/harvard.png",
-        "verified": true,
-        "url": "https://courses.edx.org/certificates/37d6c4e6e5c94a4e96eda1d5976b741c"
+        "id": "harvard-cs50x",
+        "name": "CS50x: Introduction to Computer Science",
+        "issuer": "Harvard University · edX",
+        "logo": "/certificates/harvard.png",
+        "logoAlt": "Harvard University crest",
+        "status": "verified",
+        "verifyUrl": "https://courses.edx.org/certificates/37d6c4e6e5c94a4e96eda1d5976b741c"
       },
       {
-        "title": "AWS Cloud Practitioner",
-        "badge": "/certificates/Cloud-Practioner.png",
-        "verified": true,
-        "url": "https://www.credly.com/badges/d88110e2-8d8a-4d35-bc87-b5292daa4372/public_url"
+        "id": "aws-cloud-practitioner",
+        "name": "AWS Certified Cloud Practitioner",
+        "issuer": "Amazon Web Services",
+        "logo": "/certificates/Cloud-Practioner.png",
+        "logoAlt": "AWS Cloud Practitioner badge",
+        "status": "verified",
+        "verifyUrl": "https://www.credly.com/badges/d88110e2-8d8a-4d35-bc87-b5292daa4372/public_url"
       },
       {
-        "title": "AWS AI Practitioner",
-        "badge": "/certificates/AI-Practitioner.png",
-        "verified": true,
-        "url": "https://www.credly.com/badges/27bcd293-dee7-4bc4-bab6-633827f96b55/public_url"
+        "id": "aws-ai-practitioner",
+        "name": "AWS Certified AI Practitioner",
+        "issuer": "Amazon Web Services",
+        "logo": "/certificates/AI-Practitioner.png",
+        "logoAlt": "AWS AI Practitioner badge",
+        "status": "verified",
+        "verifyUrl": "https://www.credly.com/badges/27bcd293-dee7-4bc4-bab6-633827f96b55/public_url"
       },
       {
-        "title": "AWS Solutions Architect Associate",
-        "badge": "/certificates/Solutions-Architect-Associate.png",
-        "verified": false
+        "id": "aws-solutions-architect-associate",
+        "name": "AWS Certified Solutions Architect – Associate",
+        "issuer": "Amazon Web Services",
+        "logo": "/certificates/Solutions-Architect-Associate.png",
+        "logoAlt": "AWS Solutions Architect Associate badge",
+        "status": "in-progress"
       }
     ]
   },

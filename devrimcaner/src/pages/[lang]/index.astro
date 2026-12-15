@@ -41,7 +41,7 @@ const ogLocaleAlternates = locales.filter((item) => item.code !== lang).map((ite
     <Profile data={data.navigation} />
     <About data={data.about} />
     <Projects data={data.projects} />
-    <Certificates data={data.certificates} />
+    <Certificates data={data.certificates} locale={lang} />
     <Experience heading={data.experience.heading} items={data.experience.items} />
   </main>
 

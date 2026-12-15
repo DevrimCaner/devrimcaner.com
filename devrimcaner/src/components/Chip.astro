@@ -1,19 +1,12 @@
 ---
-// Small pill used for technologies and certificate status.
-//   tone:  "tech" (uses `color`, a hex value) | "verified" | "progress"
-//   color: brand color for tone="tech"; falls back to the primary blue.
-const { tone = 'tech', color, class: className, ...rest } = Astro.props;
-
-const tones = {
-  tech: 'chip-tech',
-  verified: 'chip-verified',
-  progress: 'chip-progress',
-};
+// Small pill used for technology badges (see TechBadge).
+//   color: brand color (any CSS color); falls back to the primary blue.
+const { color, class: className, ...rest } = Astro.props;
 ---
 
 <span
-  class:list={['inline-flex min-h-5 items-center gap-1 rounded-md border px-2.5 py-[5px] text-xs leading-4 font-semibold', tones[tone], className]}
-  style={tone === 'tech' && color ? `--tech: ${color}` : undefined}
+  class:list={['inline-flex min-h-5 items-center gap-1 rounded-md border px-2.5 py-[5px] text-xs leading-4 font-semibold', 'chip-tech', className]}
+  style={color ? `--tech: ${color}` : undefined}
   {...rest}
 >
   <slot />
