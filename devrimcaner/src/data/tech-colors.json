@@ -1,14 +1,16 @@
 {
-  "_Bash": "#4EAA25",
-  "_C#": "#A179DC",
-  "_Docker": "#2496ED",
-  "_HTML & CSS": "#E34F26",
-  "_JavaScript": "#F7DF1E",
-  "_Linux": "#FCC624",
-  "_MySQL": "#F29111",
-  "_PHP": "#9B8CFF",
-  "_PostgreSQL": "#4169E1",
+  "HTML & CSS": "#FF6B3D",
+  "Bash": "#2DD4BF",
+  "Linux": "#7FDB4A",
+  "Windows Server": "#26C6DA",
+  "Docker": "#4C8DFF",
+  "Kubernetes": "#7C6CFF",
   "Python": "#5A9FD4",
-  "_Unity": "#CBD5E1",
-  "_Windows Server": "#0078D4"
+  "JavaScript": "#F7DF1E",
+  "C#": "#E879F9",
+  "PHP": "#A78BFA",
+  "Django": "#44B78B",
+  "MySQL": "#F29111",
+  "PostgreSQL": "#8FA3BF",
+  "Unity": "#F1F5F9"
 }
