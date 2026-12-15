@@ -40,6 +40,8 @@ const schema = z.object({
       z.object({
         id: z.string(),
         company: z.string(),
+        // Company logo: a path in public/ (e.g. "/mtr.jpeg") or an http(s) URL.
+        image: z.string().optional(),
         role: z.string(),
         period: z.string(),
         description,

@@ -34,6 +34,7 @@ Edit `src/data/en.json` and `src/data/tr.json`, then commit and push. Both files
 - Every project and experience entry needs a unique `id`.
 - Project and experience `url` values are optional; when present they must be `http(s)` URLs.
 - `description` is either a string (one paragraph) or an array of strings (bullet list).
+- Experience `image` is an optional company logo: a path to an image in `public/` (e.g. `/mtr.jpeg`) or an `http(s)` URL. Square images work best. When it is missing, or the file does not exist in `public/`, `public/company-default.svg` is shown instead.
 - Certificate `badge` is a path to an image in `public/` (e.g. `/certificates/harvard.png`). Add an optional `url` to make the whole certificate card open that link in a new tab.
 - Technology chip colors live in `src/data/tech-colors.json` (technology name → hex color, names exactly as in the `techs` arrays). Change a color there and it updates everywhere; a technology without an entry uses the primary blue.
 - `navigation.sections` holds the top-menu labels (`about`, `projects`, `certificates`, `experience`).

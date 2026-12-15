@@ -5,7 +5,7 @@
     "locale": "en_US"
   },
   "navigation": {
-    "name": "Devrim ÖKDEM",
+    "name": "Devrim Caner ÖKDEM",
     "title": "DevOps Engineer",
     "bio": "Building automation, resilient infrastructure, and practical tooling for modern teams.",
     "social": {
@@ -32,6 +32,7 @@
       {
         "id": "maritimetrainer-devops-engineer",
         "company": "Maritimetrainer",
+        "image": "/mtr.jpeg",
         "role": "DevOps Engineer",
         "period": "Feb 2024 - Sep 2026",
         "url": "https://maritimetrainer.com/",
@@ -46,6 +47,7 @@
       {
         "id": "niobe-hosting-support-specialist",
         "company": "Niobe Hosting",
+        "image": "/niobe.jpeg",
         "role": "System Support Specialist",
         "period": "Feb 2019 - Feb 2024",
         "url": "https://www.niobehosting.com/",
@@ -75,7 +77,7 @@
         ],
         "url": "https://maritimetrainer.com/",
         "period": { "display": "2025" },
-        "techs": ["Python", "Django", "Flask", "PostgreSQL", "Docker", "Bash"]
+        "techs": ["Python", "PostgreSQL", "Docker", "Bash"]
       },
       {
         "id": "sizechecker-niobehosting",
@@ -89,7 +91,7 @@
         ],
         "url": "https://www.niobehosting.com/",
         "period": { "display": "Mar 2023" },
-        "techs": ["C#", "Windows Services", "PHP", "JavaScript", "MySQL"]
+        "techs": ["C#", "PHP", "JavaScript", "MySQL"]
       },
       {
         "id": "backlogger50",
@@ -100,7 +102,7 @@
         ],
         "url": "https://github.com/DevrimCaner/BackLogger50",
         "period": { "display": "Oct 2023" },
-        "techs": ["ReactJS", "PHP", "MySQL", "IGDB API"]
+        "techs": ["JavaScript", "PHP", "MySQL"]
       },
       {
         "id": "ecbus-net",
@@ -111,7 +113,7 @@
           "One of the trickier problems was geometry, not code: figuring out whether a bus's live position fell inside a shape a user had drawn on the map. The system ended up in use by two bus companies across nearly 70 vehicles."
         ],
         "period": { "display": "Feb 2021" },
-        "techs": ["PHP", "JavaScript", "MySQL", "Google Maps API"]
+        "techs": ["PHP", "JavaScript", "MySQL"]
       },
       {
         "id": "personal-professional-websites",
@@ -137,17 +139,20 @@
       {
         "title": "Harvard CS50x",
         "badge": "/certificates/harvard.png",
-        "verified": true
+        "verified": true,
+        "url": "https://courses.edx.org/certificates/37d6c4e6e5c94a4e96eda1d5976b741c"
       },
       {
         "title": "AWS Cloud Practitioner",
         "badge": "/certificates/Cloud-Practioner.png",
-        "verified": true
+        "verified": true,
+        "url": "https://www.credly.com/badges/d88110e2-8d8a-4d35-bc87-b5292daa4372/public_url"
       },
       {
         "title": "AWS AI Practitioner",
         "badge": "/certificates/AI-Practitioner.png",
-        "verified": true
+        "verified": true,
+        "url": "https://www.credly.com/badges/27bcd293-dee7-4bc4-bab6-633827f96b55/public_url"
       },
       {
         "title": "AWS Solutions Architect Associate",
