@@ -129,6 +129,7 @@
   /* Certificates: both states use the primary blue. Verified is the filled
      version (solid primary, white text and seal icon); In Progress is the
      outlined, tinted version, so Verified always reads as the stronger state. */
+  /* The border stays (transparent) so both pills are exactly the same size. */
   .chip-verified {
     color: #ffffff;
     background-color: var(--c-primary);
