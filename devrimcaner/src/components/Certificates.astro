@@ -34,7 +34,8 @@ const cardClass = 'relative h-full items-center px-6 pt-5 pb-4 text-center trans
               </h3>
               <div class="mt-auto flex w-full justify-end pt-1">
                 <Chip tone={verified ? 'verified' : 'progress'} aria-label={`Verification status: ${status}`}>
-                  {verified ? `✓ ${status}` : status}
+                  {verified && <Icon name="verified" size={16} class="-ml-1 shrink-0" />}
+                  {status}
                 </Chip>
               </div>
             </>

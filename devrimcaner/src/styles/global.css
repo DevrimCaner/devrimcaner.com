@@ -126,12 +126,18 @@
     border-color: color-mix(in srgb, var(--tech) 50%, transparent);
   }
 
-  /* Certificates: Verified is a solid fill; In Progress is a quieter
-     tinted primary blue, so Verified always reads as the stronger state. */
+  /* Certificates: both states use the primary blue. Verified is the filled
+     version (solid primary, white text and seal icon); In Progress is the
+     outlined, tinted version, so Verified always reads as the stronger state. */
   .chip-verified {
-    color: #001b2e;
-    background-color: #00b4ff;
+    color: #ffffff;
+    background-color: var(--c-primary);
     border-color: transparent;
+  }
+
+  /* Dark mode: a slightly deeper primary keeps white text readable (AA). */
+  .dark .chip-verified {
+    background-color: var(--c-primary-active);
   }
 
   .chip-progress {
