@@ -1,12 +1,15 @@
 ---
-// Small pill used for technology badges (see TechBadge).
-//   color: brand color (any CSS color); falls back to the primary blue.
-const { color, class: className, ...rest } = Astro.props;
+// Small, non-interactive pill used for technology badges (see TechBadge).
+// Neutral by default; on hover (pointer devices only) it takes the brand
+// color passed in --brand. Styles: .chip-tech in src/styles/global.css.
+//   brand: brand hex color, or nothing (hover then just brightens the text).
+const { brand, class: className, ...rest } = Astro.props;
 ---
 
 <span
-  class:list={['inline-flex min-h-5 items-center gap-1 rounded-md border px-2.5 py-[5px] text-xs leading-4 font-semibold', 'chip-tech', className]}
-  style={color ? `--tech: ${color}` : undefined}
+  class:list={['chip-tech inline-flex items-center gap-1 rounded-md border px-2.5 py-[3px] text-xs leading-4 font-medium', className]}
+  style={brand ? `--brand: ${brand}` : undefined}
+  data-brand={brand ? '' : undefined}
   {...rest}
 >
   <slot />

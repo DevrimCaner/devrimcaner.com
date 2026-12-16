@@ -7,7 +7,7 @@
   "navigation": {
     "name": "Devrim Caner ÖKDEM",
     "title": "DevOps Engineer",
-    "bio": "Building automation, resilient infrastructure, and practical tooling for modern teams.",
+    "bio": "Hi! I'm Devrim. I'm into both building software and setting up systems and infrastructure. You'll find my projects, work experience, and certificates below, and you can reach me on GitHub and LinkedIn.",
     "social": {
       "linkedin": "https://www.linkedin.com/in/devrimcaner/",
       "github": "https://github.com/DevrimCaner/"
@@ -22,7 +22,7 @@
   },
   "about": {
     "heading": "About",
-    "content": "I got into technology early; games and computers sparked my curiosity long before I saw it as a career. Over time, that curiosity turned into a passion for understanding how systems work, how they can be improved, and how technology can solve real problems. \n\nWhat I enjoy most is looking at systems from end to end — understanding their architecture, automation, security, and the challenges that come with keeping them reliable. This mindset is what drives my interest in DevSecOps: building solutions where security is part of the foundation, not something added later. \n\nI’m currently expanding my cloud-native skills through hands-on projects involving AWS, Kubernetes, and Terraform. One of my personal projects is a stock-market simulation platform, where I explore scalable architectures and modern engineering practices. \n\nOutside of technology, I follow finance and trading, experiment with game design, stay active through fitness, and occasionally share what I learn through YouTube content. I’m also continuing to improve my communication skills by developing my German and maintaining my English through a local Speaking Club. \n\nI believe great engineering comes from curiosity, continuous learning, and the ability to turn complex challenges into reliable, secure, and meaningful solutions.",
+    "content": "I got hooked on technology at a young age. It started with games and computers, and somewhere along the way technology became my career. Curiosity led me from games to servers.\n\nWhile still at university, I started working at a hosting company and stayed for five years. It was a demanding, shift-based job, and it's where I learned the most about server management, network issues, and talking to customers. I also built and shipped a tool there on my own initiative; more on that in the Projects section.\n\nFrom there I moved on to Maritimetrainer as a DevOps Engineer, where I gained experience in automation, Linux server administration, and CI/CD. Again on my own initiative, I built DevOps Lab, a platform that backs up and monitors the training servers on ships.\n\nI'm as curious about where code runs, how it's protected, and what happens when it breaks as I am about writing it. I'd rather build security in from the start than bolt it on later, which is why I'm working to specialize in DevSecOps. These days I'm working with AWS, Kubernetes, and Terraform in my own projects.\n\nOutside of work, I keep up with the world of finance, read about game design, work out, and share what I learn on YouTube. I'm learning German and keep my English sharp at a local speaking club.",
     "showMore": "Show more",
     "showLess": "Show less"
   },
@@ -36,12 +36,13 @@
         "period": "Feb 2024 - Sep 2026",
         "url": "https://maritimetrainer.com/",
         "description": [
-          "I managed updates, maintenance, and operational support across a distributed fleet of servers — including both always-online systems and ship-based servers running on connectivity that could not always be predicted.",
-          "One recurring challenge was that the standard backup automation was not suitable for servers that could go offline unexpectedly, putting training data at risk. To address this, I built DevOps Lab — a full-stack platform that evolved to handle automated backups and real-time monitoring for 400+ servers.",
-          "I automated recurring maintenance and monitoring tasks using Bash and Python, while leveraging my experience with Linux, PHP-FPM, and MySQL to help maintain system stability and performance.",
-          "I also supported engineering teams with Git workflows, including Git LFS for teams working with Unreal Engine, documented recurring procedures to reduce dependency on individual knowledge, contributed to ISO 27001 audit preparation, and monitored endpoint security and DLP solutions across the company."
+          "I managed updates, maintenance, and operational support for a server infrastructure spread across many locations, covering both always-online systems and ship-based servers with intermittent connectivity.",
+          "Where the standard backup automation fell short for servers that could go offline, I rolled out a solution that automated backups and monitoring; over time it grew into an operational platform supporting backups and monitoring for 400+ servers.",
+          "I automated recurring maintenance, backup, and monitoring tasks with Bash and Python, and drew on my experience with Linux, PHP-FPM, and MySQL to help keep systems stable and performant.",
+          "I containerized the application with Docker, set up a basic CI/CD pipeline with GitHub Actions, improved operational visibility with Slack notifications, and supported teams with their Git workflows, especially Git LFS.",
+          "I documented recurring procedures to reduce reliance on individual knowledge, contributed to ISO 27001 audit preparation, and kept track of endpoint security and DLP solutions across the company."
         ],
-        "techs": ["Linux", "Bash", "Python", "Django", "PostgreSQL", "Docker"]
+        "techs": ["Linux", "Docker", "Bash", "Python", "GitHub Actions", "Git", "MySQL", "PHP"]
       },
       {
         "id": "niobe-hosting-support-specialist",
@@ -51,9 +52,10 @@
         "url": "https://www.niobehosting.com/",
         "description": [
           "For five years, in a fast-paced, shift-based role, I provided technical support across Linux, Windows Server, CentOS, Plesk, cPanel, DirectAdmin, VMware, Hyper-V, PHP, ASP.NET, and WordPress environments.",
-          "The company's old mail-usage tracking tool broke after an infrastructure change and stayed broken for 2-3 years. It was not possible to fix it, so I built a replacement from scratch — SizeChecker, a C# Windows Service paired with a PHP/JavaScript/MySQL interface — that made reseller mail usage measurable again for the first time.",
-          "That project ended up doing more than closing a technical gap: it surfaced real usage data that led the company to introduce a new 1TB service tier, and more than 20 resellers upgraded their plans as a result.",
-          "Handling a high volume of support requests day in and day out sharpened my problem-solving, communication, and server management skills."
+          "I handled an average of 20+ support tickets and a similar number of phone calls a day, helping end users keep their email, web hosting, and virtual server services running without interruption.",
+          "I took an active role in day-to-day incident management, troubleshooting, root cause analysis (RCA), server monitoring, maintenance, and system administration.",
+          "I rebuilt the company's mail-usage tracking system from scratch after it had been out of action for 2-3 years following an infrastructure change. Combining a C# Windows Service with a PHP/JavaScript/MySQL interface, the solution made reseller mail usage measurable again.",
+          "The usage data it produced led the company to launch a new 1 TB hosting package, and more than 20 reseller plans were upgraded."
         ],
         "techs": ["Linux", "Windows Server", "C#", "PHP", "MySQL"]
       }
@@ -67,48 +69,55 @@
         "id": "devops-lab-maritimetrainer",
         "name": "DevOps Lab @ Maritimetrainer",
         "description": [
-          "Ship-based training servers rarely have reliable internet, so the standard backup automation that worked fine for our always-online systems just didn't apply. So I set out to fix that.",
-          "It started small: a Python script reading and backing up data stored in CSV files (originally just called 'autobackup'). As the need grew, I moved it to SQLite with Flask for something more manageable, and eventually rebuilt it on Django with PostgreSQL for a cleaner MVC structure and better I/O performance.",
-          "What began as a simple backup script grew into a full platform that also pulls real-time telemetry — disk usage, maintenance status — from every server it touches.",
-          "It's secured behind a private network with YubiKey two-factor authentication, and manages backups and monitoring for 400+ ship-based servers.",
-          "Along the way I picked up real depth in remote server operations with Bash, containerizing an application with Docker, working across Python frameworks, and running PostgreSQL in production."
+          "A backup, monitoring, and tracking platform for ship-based training servers with limited internet connectivity.",
+          "The training servers on ships often didn't have a reliable internet connection. The standard backup automation that ran smoothly on our always-online systems wasn't a fit for these environments, and we lost data as a result. Every server needed a daily backup, which isn't something you can do by hand, so I took the initiative to automate it.",
+          "It started as a small Python script: a simple setup that worked through a list of servers in a CSV file and took backups. As requirements grew, I moved it to SQLite and Flask to make it easier to manage, then rebuilt it on Django and PostgreSQL for a cleaner project structure and better I/O performance.",
+          "Over time it became more than a backup tool: a platform that periodically collects telemetry such as disk usage and maintenance status from the servers and sends Slack notifications when needed. Backups didn't stay on the DevOps Lab server's disk either. Each backup pulled from a ship went straight to Google Drive through the Google Drive API, and the file layout on Drive was managed through the API as well.",
+          "For security, the platform sits behind a NetBird network, and I set up YubiKey two-factor authentication for sign-in. It grew to manage backups and monitoring for more than 400 servers across the fleet.",
+          "Along the way I used Bash heavily for remote server operations, containerized the application with Docker, developed with Flask and Django, ran PostgreSQL in production myself, and added a basic CI/CD pipeline with GitHub Actions. I owned the project end to end."
         ],
-        "url": "https://maritimetrainer.com/",
         "period": { "display": "2025" },
-        "techs": ["Python", "PostgreSQL", "Docker", "Bash"]
+        "url": "https://maritimetrainer.com/",
+        "techs": ["Python", "Bash", "Docker", "PostgreSQL"]
       },
       {
         "id": "sizechecker-niobehosting",
         "name": "SizeChecker @ Niobe Hosting",
         "description": [
-          "Niobe Hosting's mail servers ran on IceWarp, and the tool that used to track reseller mail usage had been broken for 2-3 years after an infrastructure change — nobody had managed to get it working again.",
-          "I decided to fix it myself, building a C# Windows Service to pull usage data directly and a PHP/JavaScript/MySQL interface to display it.",
-          "The trickiest part was reliability: making sure the service would survive a server restart and keep running unattended.",
-          "Once it was live, the impact went beyond the technical fix — the usage data it surfaced showed some customers using far more than any existing package allowed, which led the company to introduce a new 1TB service tier. More than 20 resellers ended up upgrading their plans.",
-          "It was a good early lesson in how a self-built tool can create real business impact, not just solve a technical problem."
+          "A tool I built from scratch to calculate mail usage for reseller packages.",
+          "Niobe Hosting's mail servers ran IceWarp on Windows. Because the mail infrastructure was separate from web hosting, calculating quotas called for a custom solution.",
+          "The old tool that tracked usage broke after an infrastructure change and stayed broken for 2-3 years; nobody managed to get it working again.",
+          "Nobody assigned it to me. I noticed the gap and wrote a replacement on my own initiative.",
+          "The solution had two parts: a C# Windows Service that calculated usage and regularly wrote it to the database, and a PHP/JavaScript/MySQL interface that displayed the results.",
+          "I had never written a Windows Service before. I learned how for this project and became the only person on the team who could do that kind of work.",
+          "Once it went live, the data showed that some customers had outgrown even the largest 500 GB package, and the company introduced a new 1 TB package.",
+          "More than 20 reseller customers upgraded their packages."
         ],
-        "url": "https://www.niobehosting.com/",
         "period": { "display": "Mar 2023" },
-        "techs": ["C#", "PHP", "JavaScript", "MySQL"]
+        "url": "https://www.niobehosting.com/",
+        "techs": ["PHP", "C#", "JavaScript", "MySQL"]
       },
       {
         "id": "backlogger50",
         "name": "BackLogger50",
         "description": [
-          "My capstone project for Harvard's CS50x. I wanted something close to my own interests to stay motivated through to the finish line, so I built a web app for tracking a video game backlog — what you own, what you've finished, and what's still waiting.",
-          "I picked ReactJS over Vue or Angular specifically to get real hands-on time with a modern, in-demand framework, paired with a PHP backend I could host easily. Game data comes from the IGDB API (Twitch/Amazon)"
+          "A web app for keeping track of the games you plan to play and the ones you've finished.",
+          "I built it as my final project for Harvard's CS50x. To make sure I'd see it through, I picked a topic close to my own interests.",
+          "Games work like items on a to-do list: you add them to your list and check them off as you finish them. The app is user-based, so everyone has their own list.",
+          "I chose ReactJS to gain experience with a modern, in-demand framework, and paired it with a PHP backend I could host easily.",
+          "Game data comes from the IGDB API (Twitch/Amazon)."
         ],
-        "url": "https://github.com/DevrimCaner/BackLogger50",
         "period": { "display": "Oct 2023" },
+        "url": "https://github.com/DevrimCaner/BackLogger50",
         "techs": ["JavaScript", "PHP", "MySQL"]
       },
       {
         "id": "ecbus-net",
         "name": "Ecbus.net",
         "description": [
-          "A bus tracking and management system, built with a teammate — a step up from a typical CMS-style project, closer to a real operational tool.",
-          "We both knew PHP well and it made hosting simple, so that's what we built on, with JavaScript on the frontend. My teammate handled the on-bus software; I worked on the backend data processing and the map-based display, pulling in Google Maps tooling for accurate location tracking.",
-          "One of the trickier problems was geometry, not code: figuring out whether a bus's live position fell inside a shape a user had drawn on the map. The system ended up in use by two bus companies across nearly 70 vehicles."
+          "A bus tracking and management system I built with a teammate, closer to a real operational tool than a typical CMS project.",
+          "We both knew PHP well and it made hosting easy, so we built on it, with JavaScript on the frontend. My teammate handled the on-bus software, while I worked on backend data processing and the map-based display. We used Google Maps tooling for accurate location tracking.",
+          "One of the toughest problems was geometry, not code: we had to work out whether a bus's live position fell inside a shape a user had drawn on the map. The system went on to be used by two bus companies across about 70 vehicles."
         ],
         "period": { "display": "Feb 2021" },
         "techs": ["PHP", "JavaScript", "MySQL"]
@@ -116,14 +125,21 @@
       {
         "id": "personal-professional-websites",
         "name": "Personal & Professional Websites",
-        "description": "A run of freelance work, usually with PHP and MySQL since they're easy to host affordably. Simple, practical content-managed sites rather than anything flashy. It's where I really deepened my PHP and JavaScript skills, including for \"avcimakina.com.tr\" and \"eayk.org\".",
+        "description": [
+          "Freelance work, mostly with PHP and MySQL on affordable, easy-to-host platforms. Rather than flashy sites, I designed simple, practical websites with content management.",
+          "These included sites such as \"avcimakina.com.tr\" and \"eayk.org\", and these projects took my PHP and JavaScript skills to the next level."
+        ],
         "period": { "display": "2020 - 2021" },
         "techs": ["PHP", "MySQL", "JavaScript", "HTML & CSS"]
       },
       {
         "id": "edge-of-coin",
         "name": "Edge of Coin",
-        "description": "My first go, and my first fully published app — I still have a soft spot for it. It came from a simple game idea I thought was fun and a little different at the time, built in Unity for mobile compatibility. Android has moved on since 2017 and it's not really playable anymore, but building, publishing to a store, and versioning a real product for the first time taught me a lot that's stuck with me since.",
+        "description": [
+          "My first published mobile game: a simple game where you rotate a bar to guide the ball resting on it and collect coins.",
+          "As my first fully published app, it holds a special place for me. It grew out of a simple game idea I found fun and a little different at the time, and I built it in Unity for mobile compatibility.",
+          "Android has changed a lot since 2017 and the game isn't really playable anymore, but building a real product, publishing it to a store, and shipping new versions taught me a lot that has served me well ever since."
+        ],
         "period": { "display": "Oct 2017" },
         "techs": ["Unity", "C#"]
       }

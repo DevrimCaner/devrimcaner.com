@@ -19,8 +19,9 @@ import { projectMeta, projectText } from '../lib/projects.js';
 // drops data-media, so the card switches to the text-only layout.
 //
 // "View details" expands a panel inside the card, below both columns:
-// details text, highlights, metrics and the demo / source links. Cards with
-// nothing to show there get no toggle (their links go in the footer).
+// details text, highlights, metrics and the demo link. The source link always
+// sits in the footer, right of the toggle. Cards with nothing to show in the
+// panel get no toggle (their links go in the footer).
 //   alternate: image on the right (zig-zag lists). Default false.
 const { project, labels = {}, alternate = false } = Astro.props;
 const {
@@ -112,13 +113,13 @@ const linkClass = 'inline-flex items-center gap-1.5 text-sm font-medium text-fg-
               aria-controls={panelId}
               data-label-open={viewDetails}
               data-label-close={hideDetails}
-              class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-primary px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-primary-hover"
+              class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-primary-line/60 px-3.5 py-2 text-sm font-semibold text-link transition hover:border-primary-line hover:bg-primary/10 aria-expanded:border-primary-line aria-expanded:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:outline-none"
             >
               <span data-label>{viewDetails}</span>
               <Icon name="chevronDown" size={16} class="transition-transform duration-300" />
             </button>
           )}
-          {!hasPanel && links.github && (
+          {links.github && (
             <a href={links.github} target="_blank" rel="noopener noreferrer" class={linkClass}>
               <Icon name="github" size={16} />
               {sourceCode}
@@ -185,22 +186,13 @@ const linkClass = 'inline-flex items-center gap-1.5 text-sm font-medium text-fg-
                 ))}
               </dl>
             )}
-            {hasLinks && (
-              <div class="flex flex-wrap items-center gap-x-5 gap-y-2">
-                {links.github && (
-                  <a href={links.github} target="_blank" rel="noopener noreferrer" class={linkClass}>
-                    <Icon name="github" size={16} />
-                    {sourceCode}
-                    <span class="sr-only"> (opens in a new tab)</span>
-                  </a>
-                )}
-                {links.demo && (
-                  <a href={links.demo} target="_blank" rel="noopener noreferrer" class={linkClass}>
-                    <Icon name="external" size={16} />
-                    {liveDemo}
-                    <span class="sr-only"> (opens in a new tab)</span>
-                  </a>
-                )}
+            {links.demo && (
+              <div>
+                <a href={links.demo} target="_blank" rel="noopener noreferrer" class={linkClass}>
+                  <Icon name="external" size={16} />
+                  {liveDemo}
+                  <span class="sr-only"> (opens in a new tab)</span>
+                </a>
               </div>
             )}
           </div>

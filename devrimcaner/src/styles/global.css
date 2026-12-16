@@ -108,22 +108,52 @@
 }
 
 /*
- * Chips. Technology chips take their brand color from --tech (set inline
- * from src/data/tech-colors.json); the text is darkened in light mode and
- * brightened in dark mode so every color stays readable.
+ * Technology badges (Chip.astro). Neutral in their default state: the colors
+ * carry no meaning, so they stay quiet next to the card content. On hover
+ * (pointer devices only) the brand color from --brand (set inline from
+ * src/data/tech-colors.json) shows on the text and border. Never the primary
+ * blue: that is the link color, and badges are not clickable.
+ * Light mode darkens the brand color (45% brand + black) so every color in
+ * the file keeps at least 4.5:1 contrast on white.
  */
 @layer components {
   .chip-tech {
-    --tech: var(--c-primary-line);
-    color: color-mix(in oklab, var(--tech) 55%, black);
-    background-color: color-mix(in srgb, var(--tech) 12%, transparent);
-    border-color: color-mix(in srgb, var(--tech) 45%, transparent);
+    cursor: default;
+    color: var(--c-fg-3);
+    background-color: rgb(0 0 0 / 0.03);
+    border-color: var(--c-line);
+    transition:
+      color 150ms ease,
+      border-color 150ms ease,
+      background-color 150ms ease;
   }
 
   .dark .chip-tech {
-    color: color-mix(in oklab, var(--tech) 80%, white);
-    background-color: color-mix(in srgb, var(--tech) 14%, transparent);
-    border-color: color-mix(in srgb, var(--tech) 50%, transparent);
+    color: #a1a1aa;
+    background-color: rgb(255 255 255 / 0.04);
+    border-color: rgb(255 255 255 / 0.1);
+  }
+
+  @media (hover: hover) {
+    .chip-tech:hover {
+      color: var(--c-fg);
+    }
+
+    .chip-tech[data-brand]:hover {
+      color: color-mix(in srgb, var(--brand) 45%, black);
+      border-color: color-mix(in srgb, var(--brand) 45%, transparent);
+      background-color: color-mix(in srgb, var(--brand) 8%, transparent);
+    }
+
+    .dark .chip-tech[data-brand]:hover {
+      color: var(--brand);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .chip-tech {
+      transition: none;
+    }
   }
 }
 

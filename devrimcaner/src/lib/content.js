@@ -185,13 +185,25 @@ const content = {
 export const getContent = (locale) => content[locale];
 
 /**
- * Technology chip colors (src/data/tech-colors.json): one hex color per
- * technology name, exactly as written in the "techs" arrays. Technologies
- * without an entry use the primary blue.
+ * Technology badge colors (src/data/tech-colors.json): one hex brand color
+ * per technology name. Lookup ignores case and surrounding whitespace.
+ * Unknown technologies return null (the badge then stays neutral on hover);
+ * in development each missing name is reported once with console.warn.
  */
 const techColors = z.record(z.string(), z.string().regex(/^#[0-9a-fA-F]{6}$/, 'Use a 6-digit hex color, e.g. #F7DF1E')).parse(techColorsJson);
+const normalizeTech = (name) => String(name ?? '').trim().toLowerCase();
+const techColorMap = new Map(Object.entries(techColors).map(([name, color]) => [normalizeTech(name), color]));
+const warnedTechs = new Set();
 
-export const getTechColor = (tech) => techColors[tech] ?? null;
+export const getTechColor = (tech) => {
+  const key = normalizeTech(tech);
+  const color = techColorMap.get(key) ?? null;
+  if (!color && key && import.meta.env.DEV && !warnedTechs.has(key)) {
+    warnedTechs.add(key);
+    console.warn(`[tech-colors] No color for "${tech}" in src/data/tech-colors.json`);
+  }
+  return color;
+};
 
 /** Prefix a site-relative path with the configured base path. */
 export const withBase = (path = '') => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${path.replace(/^\//, '')}`;
