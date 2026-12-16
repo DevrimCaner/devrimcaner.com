@@ -1,6 +1,6 @@
 name: Verify static site
 
-# Pull requests are built and audited here. Pushes to main/dev are built,
+# Pull requests are built and audited here. Pushes to main are built,
 # audited, and deployed by deploy.yml.
 on:
   pull_request:
