@@ -40,7 +40,7 @@ Edit `src/data/en.json` and `src/data/tr.json`, then commit and push. Both files
   - `summary`: 1-2 sentences for the card (max 3 lines; defaults to the first point of `details`).
   - `details`: the full text (a list of points or one paragraph); `highlights` (list) and `metrics` (e.g. `{ "value": "400+", "label": "ship-based servers" }`): shown in the card's details panel. A card with none of these gets no "View details" button.
   - `techs`: the card shows the first 4 plus a "+N" badge, using the same `TechBadge` component as the Experience section (colors from `src/data/tech-colors.json`).
-  - `links`: `github` ("Source code"), `demo` ("Live demo"), shown at the bottom of the details panel (or in the card footer when there is no panel). `private: true` shows a "Private network" note when there is no GitHub/demo link.
+  - `links`: `github` ("Source code") is always in the card footer, right of "View details"; `demo` ("Live demo") is shown at the bottom of the details panel (or in the card footer when there is no panel). `private: true` shows a "Private network" note when there is no GitHub/demo link.
   - `images` (optional; leaving it out and `[]` are the same): only the project's own images, there is never a fallback to other images. Each is a path in `public/` (e.g. `/projects/devops-lab/dashboard.svg`), an `http(s)` URL, or `{ "src": "...", "alt": "..." }` (otherwise "<name> screenshot N"). Shown at 16:10, so 1280×800 screenshots fit best.
     - Several images: image left, content right; up to 3 thumbnails (the third shows "+N"), a "‹ 1 / 3 ›" control, dots on phones; Clicking the image opens it full-screen.
     - One image: just the image (no thumbnails, counter or dots).
@@ -55,7 +55,7 @@ Edit `src/data/en.json` and `src/data/tr.json`, then commit and push. Both files
   - `verifyUrl` makes the whole card a link to the credential (new tab); without it the card is static.
   - Order: by `order` if given, otherwise verified first, then in progress, then expired, newest first. The first 4 are shown, the rest behind "View all certificates (N)" (`INITIAL_VISIBLE_CERTS` in `Certificates.astro`).
   - Labels: `verified`, `inProgress`, `expired`, `issued`, `expected`, `credentialId`, `viewCredential`, `viewAll`, `showLess`.
-- Technology chip colors live in `src/data/tech-colors.json` (technology name → hex color, names exactly as in the `techs` arrays). Change a color there and it updates everywhere; a technology without an entry uses the primary blue.
+- Technology badges are neutral grey by default; a technology's brand color only shows on hover (pointer devices). Colors live in `src/data/tech-colors.json` (technology name → hex color; matching ignores case and surrounding spaces), passed to the badge as the `--brand` CSS variable. Keep colors at 4.5:1 contrast or better on the dark card background; light mode darkens them automatically. A technology without an entry just brightens to the normal text color on hover, and the dev server logs a warning for it. Badges never use the primary blue, which is reserved for links.
 - `navigation.sections` holds the top-menu labels (`about`, `projects`, `certificates`, `experience`).
 - `navigation.labels` holds the navbar's aria-labels (`sectionsNav`, `openMenu`, `closeMenu`, `mobileNav`, `language`, `switchToLight`, `switchToDark`), and `navigation.languageNames` the names in the language menu (`{ "en": "English", "tr": "Türkçe" }`). The current section is highlighted while scrolling (scroll-spy).
 - `about.showMore` / `about.showLess` are the About button labels. About text longer than ~400 characters is shortened with "Show more"; the limit is a constant at the top of `About.astro`.
@@ -73,7 +73,7 @@ Edit `src/data/en.json` and `src/data/tr.json`, then commit and push. Both files
 
 ## Deployment
 
-`.github/workflows/deploy.yml` runs on every push to `main` or `dev` (and on manual dispatch): `npm ci`, `npm audit --omit=dev`, `npm run build`, then publishes `dist/` to GitHub Pages. Pull requests are audited and built by `.github/workflows/ci.yml`.
+`.github/workflows/deploy.yml` runs on every push to `main` (and on manual dispatch): `npm ci`, `npm audit --omit=dev`, `npm run build`, then publishes `dist/` to GitHub Pages. Pull requests are audited and built by `.github/workflows/ci.yml`. Only `main` may deploy (the `github-pages` environment rejects other branches), so `dev` is not deployed; merge it into `main` to publish.
 
 The site is served from the custom domain in `public/CNAME`, so it builds at the root. If it is ever published under a project path (`<user>.github.io/<repo>/`), the workflow passes that path to the build as `BASE_PATH` automatically.
 
