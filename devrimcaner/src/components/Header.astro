@@ -2,64 +2,92 @@
 import Icon from './Icon.astro';
 import LocaleSelect from './LocaleSelect.astro';
 import ThemeToggle from './ThemeToggle.astro';
-import { sectionIds } from '../lib/sections.js';
+import { sectionIds, sectionLabel } from '../lib/sections.js';
+import { container, navItem, navSurface } from '../lib/layout.js';
 
-const { locale } = Astro.props;
+const { locale, navigation } = Astro.props;
+const links = sectionIds.map((id) => ({ id, label: sectionLabel(navigation, id) }));
+const {
+  sectionsNav = 'Sections',
+  openMenu = 'Open navigation menu',
+  closeMenu = 'Close navigation menu',
+  mobileNav = 'Navigation menu',
+  language = 'Language',
+  switchToLight,
+  switchToDark,
+} = navigation.labels ?? {};
+const languageNames = navigation.languageNames ?? {};
 ---
 
-<header class="sticky top-0 z-[1000] bg-header px-4 py-2 backdrop-blur-md md:px-6 dark:backdrop-blur-lg">
-  <div class="mx-auto grid min-h-10 w-full max-w-[1200px] grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-2 md:gap-x-4">
-    <div class="flex min-w-0 items-center justify-self-start">
+<header class="sticky top-0 z-[1000] py-2">
+  {/* The blurred background is its own layer: an element with backdrop-filter
+      would stop the language menu (a child) from blurring the page below. */}
+  <div aria-hidden="true" class:list={['absolute inset-0 -z-10', navSurface]}></div>
+  <div class:list={[container, 'flex min-h-10 items-center justify-between gap-x-2 md:gap-x-4']}>
+    <div class="flex min-w-0 items-center gap-1">
       <button
         type="button"
-        aria-label="Open navigation menu"
+        aria-label={openMenu}
         aria-controls="mobile-menu"
         data-menu-open
-        class="inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-fg-2 hover:bg-chip md:hidden"
+        class:list={[navItem, '-ml-2 size-9 justify-center pointer-coarse:size-10 md:hidden']}
       >
         <Icon name="menu" size={18} />
       </button>
+      <a href="#profile" class="truncate font-bold tracking-[-0.025em] text-fg">{navigation.name}</a>
     </div>
 
-    <div></div>
+    <nav aria-label={sectionsNav} class="hidden md:block">
+      <ul class="flex list-none items-center gap-1 p-0">
+        {
+          links.map(({ id, label }) => (
+            <li>
+              <a href={`#${id}`} data-nav-link={id} class:list={[navItem, 'px-3']}>
+                {label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
 
-    <div class="flex min-w-0 items-center justify-end gap-1.5 justify-self-end">
-      <ThemeToggle />
-      <LocaleSelect locale={locale} />
+    <div class="flex shrink-0 items-center justify-end gap-1">
+      <ThemeToggle toLight={switchToLight} toDark={switchToDark} />
+      <LocaleSelect locale={locale} label={language} names={languageNames} />
     </div>
   </div>
 </header>
 
 <dialog
   id="mobile-menu"
-  aria-label="Navigation menu"
+  aria-label={mobileNav}
   class="fixed inset-y-0 right-0 left-auto m-0 h-dvh max-h-none w-[clamp(256px,20%,100%)] max-w-full bg-surface p-4 text-fg shadow-xl backdrop:bg-black/25 backdrop:backdrop-blur-sm"
 >
   <div class="mb-4 flex justify-end">
     <button
       type="button"
-      aria-label="Close navigation menu"
+      aria-label={closeMenu}
       data-menu-close
-      class="inline-flex size-9 cursor-pointer items-center justify-center rounded-md text-fg-2 hover:bg-chip"
+      class:list={[navItem, 'size-11 justify-center']}
     >
       <Icon name="x" size={18} />
     </button>
   </div>
-  <nav aria-label="Mobile navigation">
-    <ul class="flex list-none flex-col gap-2 p-0">
+  <nav aria-label={sectionsNav}>
+    <ul class="flex list-none flex-col gap-1 p-0">
       {
-        sectionIds.map((id) => (
+        links.map(({ id, label }) => (
           <li>
-            <a href={`#${id}`} data-menu-link class="block px-2 py-1 font-semibold text-fg capitalize hover:underline">
-              {id}
+            <a href={`#${id}`} data-menu-link data-nav-link={id} class:list={[navItem, 'flex h-11 w-full px-3 text-base']}>
+              {label}
             </a>
           </li>
         ))
       }
     </ul>
   </nav>
-  <div class="mt-4">
-    <LocaleSelect locale={locale} />
+  <div class="mt-6">
+    <LocaleSelect locale={locale} label={language} names={languageNames} variant="segmented" />
   </div>
 </dialog>
 
@@ -78,6 +106,30 @@ const { locale } = Astro.props;
       if (!inside) menu.close();
     }
   });
+
+  // Scroll-spy: the section crossing the upper third of the viewport is the
+  // current one (aria-current="true" on its links, desktop and mobile). Above
+  // the first section (page top) the first link is current.
+  const navLinks = [...document.querySelectorAll('[data-nav-link]')];
+  const sections = [...new Set(navLinks.map((link) => link.dataset.navLink))].map((id) => document.getElementById(id)).filter(Boolean);
+  const setCurrent = (id) => navLinks.forEach((link) => link.setAttribute('aria-current', String(link.dataset.navLink === id)));
+  if (sections.length > 0) {
+    const update = () => {
+      const passed = sections.filter((section) => section.getBoundingClientRect().top <= window.innerHeight / 3);
+      // At the very bottom, the last section is current even if it is short.
+      const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      setCurrent((atBottom ? sections.at(-1) : (passed.at(-1) ?? sections[0])).id);
+    };
+    const observer = new IntersectionObserver(
+      // Fires whenever a section enters or leaves the top third.
+      () => update(),
+      { rootMargin: '0px 0px -66% 0px', threshold: [0, 1] },
+    );
+    sections.forEach((section) => observer.observe(section));
+    // Sections that grow or shrink (Show more / View all) shift the others.
+    window.addEventListener('scrollend', update);
+    update();
+  }
 
   // The menu is mobile-only: close it if the viewport grows past the breakpoint.
   window.matchMedia('(min-width: 900px)').addEventListener('change', (event) => {

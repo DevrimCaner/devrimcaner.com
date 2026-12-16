@@ -1,0 +1,13 @@
+---
+import Chip from './Chip.astro';
+import { getTechColor } from '../lib/content.js';
+
+// The one technology badge used everywhere (Experience and Projects, through
+// TechList), so they always look the same. All badges are neutral; the brand
+// color from src/data/tech-colors.json only shows on hover.
+//   muted: the "+N" overflow badge (no brand color, no lookup).
+const { tech, muted = false, ...rest } = Astro.props;
+const brand = muted ? null : getTechColor(tech);
+---
+
+<Chip brand={brand} {...rest}><slot>{tech}</slot></Chip>

@@ -1,0 +1,77 @@
+---
+import Icon from './Icon.astro';
+
+// "View all (N)" / "Show less" toggle for a list section (Projects,
+// Certificates). The slot holds the hidden items; it is collapsed with
+// `hidden` + `inert` (not focusable) and expands with a height + opacity
+// animation (300ms, instant with reduced motion). Collapsing scrolls back to
+// `section` (the section's id).
+//   id:        id of the collapsible region (unique on the page)
+//   section:   id of the section to scroll back to
+//   labelMore: e.g. "View all projects (6)"; labelLess: e.g. "Show less"
+const { id, section, labelMore, labelLess, class: className } = Astro.props;
+---
+
+<div
+  id={id}
+  data-more
+  hidden
+  class="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-out data-open:grid-rows-[1fr] data-open:opacity-100"
+>
+  <div class="min-h-0 overflow-hidden">
+    <div class:list={[className ?? 'pt-8']}><slot /></div>
+  </div>
+</div>
+<button
+  type="button"
+  data-more-toggle
+  data-section={section}
+  aria-expanded="false"
+  aria-controls={id}
+  data-label-more={labelMore}
+  data-label-less={labelLess}
+  class="mx-auto mt-8 flex cursor-pointer items-center gap-2 rounded-lg border border-line px-4 py-2 text-sm font-semibold text-fg-2 transition hover:border-fg-3 hover:text-fg dark:border-white/15"
+>
+  <span data-label>{labelMore}</span>
+  <Icon name="chevronDown" size={16} class="transition-transform duration-300" />
+</button>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const DURATION = 300; // matches duration-300 above
+
+  document.querySelectorAll('[data-more-toggle]').forEach((toggle) => {
+    const panel = document.getElementById(toggle.getAttribute('aria-controls'));
+    const inner = panel.firstElementChild;
+    const label = toggle.querySelector('[data-label]');
+    const chevron = toggle.querySelector('svg');
+    let timer;
+
+    const setOpen = (open) => {
+      clearTimeout(timer);
+      toggle.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? toggle.dataset.labelLess : toggle.dataset.labelMore;
+      chevron.style.transform = open ? 'rotate(180deg)' : '';
+      const wait = reducedMotion.matches ? 0 : DURATION;
+
+      if (open) {
+        panel.hidden = false;
+        panel.inert = false;
+        inner.style.overflow = 'hidden';
+        panel.offsetHeight; // apply the collapsed state before animating
+        panel.toggleAttribute('data-open', true);
+        // Let card shadows / hover lift show once the animation is done.
+        timer = setTimeout(() => (inner.style.overflow = ''), wait);
+      } else {
+        inner.style.overflow = 'hidden';
+        panel.inert = true; // not focusable while collapsing
+        panel.toggleAttribute('data-open', false);
+        timer = setTimeout(() => (panel.hidden = true), wait);
+        // Bring the reader back to the section they were browsing.
+        document.getElementById(toggle.dataset.section)?.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      }
+    };
+
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  });
+</script>

@@ -1,0 +1,44 @@
+{
+  "HTML & CSS": "#FF6B3D",
+  "JavaScript": "#F7DF1E",
+  "TypeScript": "#4D9BF0",
+  "Python": "#5A9FD4",
+  "C#": "#C084FC",
+  "PHP": "#A78BFA",
+  "ASP.NET": "#9D8CFF",
+  "Unity": "#F1F5F9",
+  "WordPress": "#3EA6D4",
+
+  "Linux": "#7FDB4A",
+  "Bash": "#2DD4BF",
+  "CentOS": "#D16BC0",
+  "Ubuntu": "#F2734A",
+  "Windows Server": "#26C6DA",
+  "Nginx": "#3DCB6E",
+  "Apache": "#F2616A",
+
+  "Docker": "#4C8DFF",
+  "Kubernetes": "#6D8EFF",
+  "Git": "#F4664A",
+  "Git LFS": "#F4664A",
+  "GitHub Actions": "#4A9DFF",
+  "CI/CD": "#38BDF8",
+  "Ansible": "#F25C5C",
+  "Terraform": "#A584F5",
+
+  "MySQL": "#F29111",
+  "PostgreSQL": "#6FA6E0",
+  "Redis": "#F0574C",
+
+  "Plesk": "#52BBE6",
+  "cPanel": "#FF7A3D",
+  "DirectAdmin": "#5AA9F0",
+
+  "VMware": "#8FBF4A",
+  "Hyper-V": "#3A9BE8",
+  "Proxmox": "#F28A2E",
+
+  "Prometheus": "#F26B45",
+  "Grafana": "#FF8A3D",
+  "Zabbix": "#F05A5A"
+}

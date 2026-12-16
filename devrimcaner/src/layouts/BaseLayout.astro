@@ -49,7 +49,7 @@ const image = new URL('profile.jpg', Astro.site).href;
     {canonical && <link rel="canonical" href={canonical} />}
     {alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
     <link rel="icon" type="image/svg+xml" href={withBase('favicon.svg')} />
-    <meta name="theme-color" content="#0a1120" />
+    <meta name="theme-color" content="#0b0f17" />
     {
       canonical && (
         <>
@@ -69,6 +69,13 @@ const image = new URL('profile.jpg', Astro.site).href;
       )
     }
     <slot name="head" />
+    <noscript>
+      <style>
+        html [data-preview], html [data-collapse], html [data-more-toggle], html [data-details-toggle] { display: none !important; }
+        html [data-full][hidden] { display: block !important; }
+        html [data-more][hidden], html [data-details][hidden] { display: grid !important; grid-template-rows: 1fr !important; opacity: 1 !important; }
+      </style>
+    </noscript>
   </head>
   <body>
     <a

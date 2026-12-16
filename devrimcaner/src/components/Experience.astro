@@ -2,11 +2,18 @@
 import Card from './Card.astro';
 import Description from './Description.astro';
 import ExternalLink from './ExternalLink.astro';
+import Icon from './Icon.astro';
 import Period from './Period.astro';
 import SectionHeading from './SectionHeading.astro';
 import TechList from './TechList.astro';
+import { imageExists, imageUrl } from '../lib/images.js';
 
 const { heading, items } = Astro.props;
+
+// Company logo from the JSON "image" field. Local paths must exist in
+// public/; a missing field or file falls back to the default picture.
+const DEFAULT_IMAGE = '/company-default.svg';
+const logoSrc = (image) => imageUrl(imageExists(image, 'experience') ? image : DEFAULT_IMAGE);
 ---
 
 <section id="experience" aria-labelledby="experience-heading" class="mb-16">
@@ -15,19 +22,32 @@ const { heading, items } = Astro.props;
     {
       items.map((job) => (
         <Card class="p-6">
-          <div>
-            {job.url ? (
-              <ExternalLink href={job.url} aria-label={`${job.role} at ${job.company}`} class="inline-flex items-baseline hover:underline">
-                <h3 class="mr-2 font-medium text-fg">
-                  {job.role} @ {job.company}
-                </h3>
-              </ExternalLink>
-            ) : (
-              <h3 class="mr-2 font-medium text-fg">
-                {job.role} @ {job.company}
-              </h3>
-            )}
-            <Period class="mt-1">{job.period}</Period>
+          <div class="flex items-start gap-4">
+            <img
+              src={logoSrc(job.image)}
+              alt={`${job.company} logo`}
+              width="56"
+              height="56"
+              loading="lazy"
+              decoding="async"
+              class="mt-0.5 size-14 shrink-0 rounded-md border border-line bg-white object-cover"
+            />
+            <div class="min-w-0">
+              {/* Role first (the heading), then company, then dates: the usual résumé order. */}
+              <h3 class="text-lg leading-snug font-semibold text-fg">{job.role}</h3>
+              <p class="mt-0.5 text-sm leading-5">
+                {job.url ? (
+                  <ExternalLink href={job.url} class="inline-flex items-center gap-1 hover:underline">
+                    {job.company}
+                    <Icon name="external" size={14} />
+                    <span class="sr-only"> (opens in a new tab)</span>
+                  </ExternalLink>
+                ) : (
+                  <span class="font-medium text-fg-2">{job.company}</span>
+                )}
+              </p>
+              <Period class="mt-1 text-fg-3">{job.period}</Period>
+            </div>
           </div>
           <Description description={job.description} />
           <TechList techs={job.techs} />

@@ -2,9 +2,70 @@
 import SectionHeading from './SectionHeading.astro';
 
 const { data } = Astro.props;
+
+// Texts longer than this show a preview cut at a word boundary, with
+// "Show more" / "Show less" toggles. ~400 characters is the first paragraph
+// plus a line or two of the second.
+const PREVIEW_LIMIT = 400;
+
+const content = data.content.trim();
+let preview = null;
+if (content.length > PREVIEW_LIMIT) {
+  const cut = content.slice(0, PREVIEW_LIMIT);
+  preview = `${cut.slice(0, cut.lastIndexOf(' ')).replace(/[\s,.;:—–-]+$/, '')}…`;
+}
+
+const showMore = data.showMore ?? 'Show more';
+const showLess = data.showLess ?? 'Show less';
+const textClass = 'text-lg leading-normal whitespace-pre-line text-fg-2';
+const toggleClass = 'cursor-pointer font-semibold text-link hover:underline';
 ---
 
 <section id="about" aria-labelledby="about-heading" class="mb-16">
   <SectionHeading id="about-heading" class="mb-2">{data.heading}</SectionHeading>
-  <p class="text-lg leading-normal whitespace-pre-line text-fg-2">{data.content}</p>
+  {
+    preview ? (
+      <div data-collapsible>
+        <p class={textClass} data-preview>
+          {preview}{' '}
+          <button type="button" class={toggleClass} aria-expanded="false" aria-controls="about-full" data-expand>
+            {showMore}
+          </button>
+        </p>
+        <div id="about-full" tabindex="-1" class="outline-none" hidden data-full>
+          <p class={textClass}>{content}</p>
+          <button type="button" class:list={[toggleClass, 'mt-2 text-lg']} aria-expanded="true" aria-controls="about-full" data-collapse>
+            {showLess}
+          </button>
+        </div>
+      </div>
+    ) : (
+      <p class={textClass}>{content}</p>
+    )
+  }
 </section>
+
+<script>
+  document.querySelectorAll('[data-collapsible]').forEach((root) => {
+    const preview = root.querySelector('[data-preview]');
+    const full = root.querySelector('[data-full]');
+    const expand = root.querySelector('[data-expand]');
+
+    root.querySelector('[data-expand]').addEventListener('click', () => {
+      preview.hidden = true;
+      full.hidden = false;
+      // The button that had focus is now hidden: continue from the full text.
+      full.focus({ preventScroll: true });
+    });
+
+    root.querySelector('[data-collapse]').addEventListener('click', () => {
+      full.hidden = true;
+      preview.hidden = false;
+      expand.focus({ preventScroll: true });
+      // Collapsing removes a lot of text: bring the section back into view
+      // if its top has scrolled off screen.
+      const section = root.closest('section');
+      if (section.getBoundingClientRect().top < 0) section.scrollIntoView({ block: 'start' });
+    });
+  });
+</script>

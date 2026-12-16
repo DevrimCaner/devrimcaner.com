@@ -1,34 +1,55 @@
 ---
-import Card from './Card.astro';
-import Description from './Description.astro';
-import ExternalLink from './ExternalLink.astro';
-import Period from './Period.astro';
+import Lightbox from './Lightbox.astro';
+import ProjectCard from './ProjectCard.astro';
+import ProjectCardCompact from './ProjectCardCompact.astro';
 import SectionHeading from './SectionHeading.astro';
-import TechList from './TechList.astro';
+import ShowMore from './ShowMore.astro';
 
-const { heading, items } = Astro.props;
+// `data` is the "projects" object from src/data/<locale>.json; its optional
+// label fields (viewAll, viewDetails, openImage, ...) are passed to the cards.
+//   alternate:  zig-zag the image side on the full cards (default: off).
+//   singleOpen: accordion; opening one card's details closes the others
+//               (default: off, cards open independently).
+const { data, alternate = false, singleOpen = false } = Astro.props;
+const { heading, items, layout = 'feature', viewAll = 'View all projects', showLess = 'Show less' } = data;
+const grid = layout === 'grid';
+
+// The first INITIAL_VISIBLE projects are always shown; the rest are behind
+// the "View all projects" toggle (ShowMore).
+const INITIAL_VISIBLE = 2;
+const visible = items.slice(0, INITIAL_VISIBLE);
+const more = items.slice(INITIAL_VISIBLE);
+const listClass = grid ? 'grid gap-6 sm:grid-cols-2' : 'flex flex-col gap-8';
 ---
 
-<section id="projects" aria-labelledby="projects-heading" class="mb-16">
-  <SectionHeading id="projects-heading" class="mb-4">{heading}</SectionHeading>
-  <div class="flex flex-col gap-6">
+<section id="projects" aria-labelledby="projects-heading" data-single-open={singleOpen ? '' : undefined} class="mb-16">
+  <SectionHeading id="projects-heading" class="mb-6">{heading}</SectionHeading>
+  <div class={listClass}>
     {
-      items.map((project) => (
-        <Card class="p-6">
-          <div class="flex flex-wrap justify-between gap-2">
-            {project.url ? (
-              <ExternalLink href={project.url} aria-label={`Open ${project.name}`} class="inline-flex items-center hover:underline">
-                <h3 class="mr-2 text-lg leading-[1.33334] font-semibold text-fg">{project.name}</h3>
-              </ExternalLink>
-            ) : (
-              <h3 class="mr-2 text-lg leading-[1.33334] font-semibold text-fg">{project.name}</h3>
-            )}
-            <Period>{project.period.display}</Period>
-          </div>
-          <Description description={project.description} />
-          <TechList techs={project.techs} />
-        </Card>
-      ))
+      visible.map((project, index) =>
+        grid ? (
+          <ProjectCardCompact project={project} labels={data} />
+        ) : (
+          <ProjectCard project={project} labels={data} alternate={alternate && index % 2 === 1} />
+        ),
+      )
     }
   </div>
+
+  {
+    more.length > 0 && (
+      <ShowMore id="projects-more" section="projects" labelMore={`${viewAll} (${items.length})`} labelLess={showLess} class:list={[listClass, 'pt-8']}>
+        {more.map((project, index) =>
+          grid ? (
+            <ProjectCardCompact project={project} labels={data} />
+          ) : (
+            <ProjectCard project={project} labels={data} alternate={alternate && (index + INITIAL_VISIBLE) % 2 === 1} />
+          ),
+        )}
+      </ShowMore>
+    )
+  }
 </section>
+
+{items.some((project) => project.images?.length) && <Lightbox closeLabel={data.closeImage} previousLabel={data.previousImage} nextLabel={data.nextImage} />}
+

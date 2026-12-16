@@ -1,0 +1,105 @@
+---
+import Icon from './Icon.astro';
+import { withBase } from '../lib/content.js';
+import { cardHover, cardLift, cardSurface } from '../lib/layout.js';
+
+// One certificate: logo tile on the left; name, issuer, date line and status
+// on the right. Missing fields are simply left out. With `verifyUrl` the
+// whole card is a single link (new tab) with an external-link icon; without
+// it the card is static (no hover, no icon).
+const { item, labels, locale = 'en' } = Astro.props;
+
+// "2025-08" -> "Aug 2025" / "Ağu 2025"; "2025" stays "2025".
+const formatDate = (value) => {
+  if (!value) return undefined;
+  const [year, month] = value.split('-').map(Number);
+  if (!month) return String(year);
+  return new Intl.DateTimeFormat(locale, { month: 'short', year: 'numeric', timeZone: 'UTC' }).format(Date.UTC(year, month - 1, 1));
+};
+
+// Status badges: one family (same height, shape, padding and icon size),
+// tinted only by color. Not interactive: no fill, hover or cursor change.
+// In progress uses the site's primary blue tokens (primary-line / link).
+const STATUS = {
+  verified: {
+    icon: 'circleCheckFilled',
+    tone: 'border-emerald-500/20 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400',
+    label: labels.verified,
+  },
+  'in-progress': { icon: 'clock', tone: 'border-primary-line/20 bg-primary-line/10 text-link', label: labels.inProgress },
+  expired: { icon: 'circleOff', tone: 'border-slate-500/20 bg-slate-500/10 text-slate-600 dark:text-slate-400', label: labels.expired },
+};
+
+// Logo tile surface (logoBg): "dark" (default) a lighter neutral than the
+// card; "light" a solid light tile for grey / dark / low-contrast logos;
+// "none" no tile, for logos that already have their own shape.
+const TILES = {
+  dark: 'border border-black/10 bg-black/[0.05] ring-1 ring-white/40 ring-inset dark:border-white/15 dark:bg-white/10 dark:ring-white/5',
+  light: 'border border-black/10 bg-slate-100 ring-1 ring-white/60 ring-inset dark:border-white/15',
+  none: '',
+};
+const status = STATUS[item.status];
+const issuedOn = formatDate(item.issuedAt);
+const expectedOn = item.status === 'in-progress' ? formatDate(item.expectedDate) : undefined;
+const logo = item.logo.startsWith('/') ? withBase(item.logo) : item.logo;
+const Tag = item.verifyUrl ? 'a' : 'div';
+const linkProps = item.verifyUrl
+  ? { href: item.verifyUrl, target: '_blank', rel: 'noopener noreferrer', title: labels.viewCredential }
+  : {};
+---
+
+<Tag
+  {...linkProps}
+  class:list={[
+    'group/cert relative flex w-full items-start gap-4 p-5',
+    cardSurface,
+    item.verifyUrl
+      ? [cardHover, cardLift, 'focus-visible:border-black/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-fg-3 dark:focus-visible:border-white/20']
+      : 'cursor-default',
+  ]}
+>
+  <span
+    class:list={[
+      'flex size-14 shrink-0 items-center justify-center rounded-xl p-1.5 transition-transform duration-200 ease-out sm:size-16',
+      TILES[item.logoBg ?? 'dark'],
+      item.verifyUrl && 'motion-safe:group-hover/cert:scale-[1.04] motion-safe:group-focus-visible/cert:scale-[1.04]',
+    ]}
+  >
+    <img src={logo} alt={item.logoAlt ?? `${item.name} badge`} width="52" height="52" loading="lazy" decoding="async" class="size-full object-contain" />
+  </span>
+
+  <span class:list={['flex min-w-0 flex-1 flex-col self-stretch', item.verifyUrl && 'pr-6']}>
+    <span class="line-clamp-2 text-[15px] leading-snug font-semibold text-fg">{item.name}</span>
+    {item.issuer && <span class="mt-0.5 text-sm text-fg-2">{item.issuer}</span>}
+    {
+      (issuedOn || item.credentialId) && (
+        <span class="mt-1 flex min-w-0 flex-wrap gap-x-3 text-xs text-fg-3">
+          {issuedOn && <span>{`${labels.issued} ${issuedOn}`}</span>}
+          {item.credentialId && (
+            <span class="min-w-0 truncate" title={item.credentialId}>
+              {`${labels.credentialId}: ${item.credentialId}`}
+            </span>
+          )}
+        </span>
+      )
+    }
+    <span class="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-3">
+      <span class:list={['inline-flex h-6 items-center gap-1.5 rounded-full border px-2.5 text-xs leading-none font-medium', status.tone]}>
+        <Icon name={status.icon} size={14} class="shrink-0" />
+        {status.label}
+      </span>
+      {expectedOn && <span class="text-xs text-fg-3">{`${labels.expected} ${expectedOn}`}</span>}
+    </span>
+  </span>
+
+  {
+    item.verifyUrl && (
+      <>
+        <span class="absolute top-4 right-4 text-fg-3 opacity-60 transition group-hover/cert:text-fg group-hover/cert:opacity-100 group-focus-visible/cert:opacity-100" aria-hidden="true">
+          <Icon name="external" size={16} />
+        </span>
+        <span class="sr-only">{` — ${labels.viewCredential} (opens in a new tab)`}</span>
+      </>
+    )
+  }
+</Tag>

@@ -1,23 +1,26 @@
 ---
 import Icon from './Icon.astro';
+import { navItem } from '../lib/layout.js';
+
+// Icon-only theme button. The icon shows the mode you switch *to*: a sun in
+// dark mode, a moon in light mode. Both icons are stacked and cross-fade /
+// rotate via the `dark` class, so the right one shows on first paint, before
+// any script runs. Labels come from navigation.labels in the locale JSON.
+const { toLight = 'Switch to light theme', toDark = 'Switch to dark theme' } = Astro.props;
+const iconClass = 'absolute transition-[opacity,transform] duration-200 ease-out motion-reduce:transition-none';
 ---
 
-<div class="inline-flex items-center gap-1.5 rounded-full bg-chip px-1 py-0.5">
-  <span class="flex items-center text-fg-2"><Icon name="sun" size={14} /></span>
-  <button
-    type="button"
-    role="switch"
-    aria-checked="true"
-    aria-label="Switch to light mode"
-    data-theme-toggle
-    class="group relative h-5 w-9 shrink-0 cursor-pointer rounded-full border border-line bg-chip transition-colors duration-200 hover:opacity-95 aria-checked:border-primary-line aria-checked:bg-primary"
-  >
-    <span
-      class="absolute top-1/2 left-0.5 size-3.5 -translate-y-1/2 rounded-full bg-surface transition-transform duration-200 group-aria-checked:translate-x-4"
-    ></span>
-  </button>
-  <span class="flex items-center text-fg-2"><Icon name="moon" size={14} /></span>
-</div>
+<button
+  type="button"
+  aria-label={toLight}
+  data-theme-toggle
+  data-label-light={toLight}
+  data-label-dark={toDark}
+  class:list={[navItem, 'relative size-9 justify-center pointer-coarse:size-10']}
+>
+  <Icon name="sun" size={18} class:list={[iconClass, 'scale-50 -rotate-90 opacity-0 dark:scale-100 dark:rotate-0 dark:opacity-100']} />
+  <Icon name="moon" size={18} class:list={[iconClass, 'scale-100 rotate-0 opacity-100 dark:scale-50 dark:rotate-90 dark:opacity-0']} />
+</button>
 
 <script>
   // Same storage key and values ("dark" | "light") as the previous Joy UI
@@ -28,8 +31,7 @@ import Icon from './Icon.astro';
   const sync = () => {
     const isDark = root.classList.contains('dark');
     document.querySelectorAll('[data-theme-toggle]').forEach((button) => {
-      button.setAttribute('aria-checked', String(isDark));
-      button.setAttribute('aria-label', isDark ? 'Switch to light mode' : 'Switch to dark mode');
+      button.setAttribute('aria-label', isDark ? button.dataset.labelLight : button.dataset.labelDark);
     });
   };
 

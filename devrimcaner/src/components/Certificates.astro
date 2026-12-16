@@ -1,40 +1,70 @@
 ---
-import Card from './Card.astro';
-import Chip from './Chip.astro';
+import CertificateCard from './CertificateCard.astro';
 import SectionHeading from './SectionHeading.astro';
-import { withBase } from '../lib/content.js';
+import ShowMore from './ShowMore.astro';
 
-const { data } = Astro.props;
-const items = data?.items ?? [];
+// Certificates: horizontal cards (logo tile + name, issuer, date, status) in
+// a 1-column (mobile) / 2-column grid. Everything comes from the
+// "certificates" object in src/data/<locale>.json (schema in
+// src/lib/content.js); adding a certificate needs no changes here.
+// A card with `verifyUrl` is one link to the credential (new tab).
+const { data, locale = 'en' } = Astro.props;
+
+// Shown before the "View all certificates (N)" toggle.
+const INITIAL_VISIBLE_CERTS = 4;
+
+const {
+  heading,
+  verified = 'Verified',
+  inProgress = 'In progress',
+  expired = 'Expired',
+  issued = 'Issued',
+  expected = 'Expected',
+  credentialId: credentialIdLabel = 'Credential ID',
+  viewCredential = 'View credential',
+  viewAll = 'View all certificates',
+  showLess = 'Show less',
+} = data ?? {};
+
+// Order: explicit `order` first, then verified, in progress, expired; newest
+// first within a status (undated ones keep their order, after dated ones).
+const STATUS_RANK = { verified: 0, 'in-progress': 1, expired: 2 };
+const dateOf = (item) => item.issuedAt ?? item.expectedDate ?? '';
+const items = [...(data?.items ?? [])].sort(
+  (a, b) =>
+    (a.order ?? Infinity) - (b.order ?? Infinity) ||
+    STATUS_RANK[a.status] - STATUS_RANK[b.status] ||
+    dateOf(b).localeCompare(dateOf(a)),
+);
+const visible = items.slice(0, INITIAL_VISIBLE_CERTS);
+const more = items.slice(INITIAL_VISIBLE_CERTS);
+
+const labels = { verified, inProgress, expired, issued, expected, credentialId: credentialIdLabel, viewCredential };
+const listClass = 'grid list-none grid-cols-1 gap-4 p-0 md:grid-cols-2';
 ---
 
 {
   items.length > 0 && (
     <section id="certificates" aria-labelledby="certificates-heading" class="mb-16">
-      <SectionHeading id="certificates-heading" class="mb-4">{data.heading}</SectionHeading>
-      <ul class="grid list-none grid-cols-1 gap-6 p-0 sm:grid-cols-2 md:grid-cols-3">
-        {items.map(({ title, badge, verified }) => {
-          const status = verified ? data.verifiedLabel : data.completedLabel;
-          const src = badge.startsWith('/') ? withBase(badge) : badge;
-          return (
-            <li>
-              <Card class="h-full items-center px-6 pt-5 pb-4 text-center transition duration-200 hover:-translate-y-1 hover:border-primary-line">
-                <div class="relative size-[72px] shrink-0 overflow-hidden rounded-md bg-surface">
-                  <img src={src} alt={`${title} certificate badge`} width="72" height="72" loading="lazy" decoding="async" class="size-full object-contain" />
-                </div>
-                <h3 class="line-clamp-2 w-full text-sm leading-[1.35] font-medium text-fg" title={title}>
-                  {title}
-                </h3>
-                <div class="mt-auto flex w-full justify-end pt-1">
-                  <Chip tone={verified ? 'default' : 'muted'} aria-label={`Verification status: ${status}`}>
-                    {verified ? `✓ ${status}` : status}
-                  </Chip>
-                </div>
-              </Card>
-            </li>
-          );
-        })}
+      <SectionHeading id="certificates-heading" class="mb-6">{heading}</SectionHeading>
+      <ul class={listClass}>
+        {visible.map((item) => (
+          <li class="flex">
+            <CertificateCard item={item} labels={labels} locale={locale} />
+          </li>
+        ))}
       </ul>
+      {more.length > 0 && (
+        <ShowMore id="certificates-more" section="certificates" labelMore={`${viewAll} (${items.length})`} labelLess={showLess} class="pt-4">
+          <ul class={listClass}>
+            {more.map((item) => (
+              <li class="flex">
+                <CertificateCard item={item} labels={labels} locale={locale} />
+              </li>
+            ))}
+          </ul>
+        </ShowMore>
+      )}
     </section>
   )
 }

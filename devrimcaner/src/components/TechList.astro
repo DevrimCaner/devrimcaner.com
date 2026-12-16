@@ -1,17 +1,28 @@
 ---
-import Chip from './Chip.astro';
+import TechBadge from './TechBadge.astro';
 
-const { techs = [] } = Astro.props;
+// Technology badges (Experience and Projects).
+//   max: show at most this many, then a "+N" badge (the rest in its tooltip).
+const { techs = [], max = Infinity, class: className } = Astro.props;
+const shown = techs.slice(0, max);
+const rest = techs.slice(max);
 ---
 
 {
   techs.length > 0 && (
-    <ul class="mt-2 flex list-none flex-wrap gap-2 p-0" aria-label="Technologies">
-      {techs.map((tech) => (
+    <ul class:list={['flex list-none flex-wrap gap-2 p-0', className ?? 'mt-2']} aria-label="Technologies">
+      {shown.map((tech) => (
         <li class="mt-1">
-          <Chip>{tech}</Chip>
+          <TechBadge tech={tech} />
         </li>
       ))}
+      {rest.length > 0 && (
+        <li class="mt-1">
+          <TechBadge muted title={rest.join(', ')} aria-label={`+${rest.length}: ${rest.join(', ')}`}>
+            +{rest.length}
+          </TechBadge>
+        </li>
+      )}
     </ul>
   )
 }

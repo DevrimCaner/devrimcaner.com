@@ -1,0 +1,225 @@
+---
+import Icon from './Icon.astro';
+import { imageExists, imageUrl } from '../lib/images.js';
+
+// Project screenshots from the JSON "images" field, in a padded panel with a
+// soft glow (the panel is only as tall as its content: no empty bands).
+//   - Main image: 16:10, object-cover, rounded; swipeable on touch (native
+//     scroll-snap) and ←/→ keys while the gallery has focus.
+//   - Controls stay off the screenshots' logo/sidebar (top-left): a
+//     "‹ 2 / 3 ›" pill bottom-right, the expand hint top-right on hover, and
+//     dots bottom-center only where the thumbnails are hidden (phones).
+//   - Thumbnails under the image (only with 2+ images), never scrolling: `maxThumbs` (default 3)
+//     equal columns; with more images the last one shows "+N" and jumps
+//     there. maxThumbs={Infinity} shows them all, wrapping onto new rows.
+//   - Clicking the main image opens the full-screen viewer (Lightbox.astro);
+//     the slides are its [data-gallery-item] source.
+// No images -> nothing; one image -> just the image (no thumbnails, counter
+// or dots). A project only ever shows its own images: there is no fallback.
+// Images that fail to load are removed in the browser; if none are left the
+// gallery removes itself and its card switches to the text-first layout.
+// Without JavaScript each slide is a plain link to the image file.
+const {
+  images = [],
+  name,
+  group,
+  labels = {},
+  thumbnails = true,
+  maxThumbs = 3,
+  class: className,
+} = Astro.props;
+const { openImage = 'Open larger image', previousImage = 'Previous image', nextImage = 'Next image' } = labels;
+
+const slides = images
+  .map((image) => (typeof image === 'string' ? { src: image } : image))
+  .filter(({ src }) => imageExists(src, `projects: ${name}`))
+  .map(({ src, alt }, index) => ({ src: imageUrl(src), alt: alt ?? `${name} screenshot ${index + 1}` }));
+const count = slides.length;
+const multi = count > 1;
+
+const showAllThumbs = maxThumbs === Infinity;
+const thumbs = slides.slice(0, showAllThumbs ? count : maxThumbs);
+const hiddenCount = count - thumbs.length; // images behind the last thumbnail
+const thumbStyle = showAllThumbs
+  ? 'grid-template-columns: repeat(auto-fill, minmax(6rem, 1fr))'
+  : `grid-template-columns: repeat(${maxThumbs}, minmax(0, 1fr))`;
+
+const pill = 'rounded-full bg-black/55 text-white shadow-sm backdrop-blur-md';
+---
+
+{
+  count > 0 && (
+    <div data-gallery={group} role="group" aria-roledescription={multi ? 'carousel' : undefined} aria-label={name} class:list={['project-glow p-4 sm:p-6', className]}>
+      <div class="group/main relative overflow-hidden rounded-lg shadow-lg ring-1 shadow-black/20 ring-black/5 dark:ring-white/10">
+        <div data-track class="flex aspect-[16/10] snap-x snap-mandatory overflow-x-auto overflow-y-hidden overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {slides.map((slide, index) => (
+            <a
+              href={slide.src}
+              data-lightbox={group}
+              data-gallery-item={group}
+              data-index={index}
+              aria-label={`${openImage}: ${slide.alt}`}
+              class="group/slide relative block size-full shrink-0 cursor-zoom-in snap-center overflow-hidden outline-offset-[-3px]"
+            >
+              <img
+                src={slide.src}
+                alt={slide.alt}
+                width="1280"
+                height="800"
+                loading="lazy"
+                decoding="async"
+                class="size-full object-cover object-top transition-transform duration-300 ease-out motion-safe:group-hover/slide:scale-[1.02]"
+              />
+            </a>
+          ))}
+        </div>
+
+        {/* Expand hint for the lightbox (top-right, hover / focus only). */}
+        <span aria-hidden="true" class:list={[pill, 'pointer-events-none absolute top-2.5 right-2.5 flex size-7 items-center justify-center rounded-md! opacity-0 transition group-focus-within/main:opacity-100 group-hover/main:opacity-100']}>
+          <Icon name="maximize" size={14} />
+        </span>
+
+        {multi && (
+          <>
+            <div data-controls class:list={[pill, 'absolute right-2.5 bottom-2.5 flex items-center text-xs leading-none font-semibold tabular-nums']}>
+              <button type="button" data-prev hidden aria-label={previousImage} class="flex size-7 cursor-pointer items-center justify-center rounded-full transition hover:bg-white/15">
+                <Icon name="chevronLeft" size={16} />
+              </button>
+              <span class="px-1.5 py-1.5" aria-live="polite">
+                <span data-counter>1</span> / <span data-total>{count}</span>
+              </span>
+              <button type="button" data-next hidden aria-label={nextImage} class="flex size-7 cursor-pointer items-center justify-center rounded-full transition hover:bg-white/15">
+                <Icon name="chevronRight" size={16} />
+              </button>
+            </div>
+            <div data-dots hidden class:list={[pill, 'absolute bottom-2.5 left-1/2 flex -translate-x-1/2 gap-1.5 px-2 py-1.5', thumbnails && 'sm:hidden']}>
+              {slides.map((slide, index) => (
+                <button
+                  type="button"
+                  data-dot={index}
+                  aria-label={`${index + 1} / ${count}: ${slide.alt}`}
+                  aria-current={index === 0 ? 'true' : 'false'}
+                  class="h-1.5 w-1.5 cursor-pointer rounded-full bg-white/50 transition-all hover:bg-white/80 aria-[current=true]:w-3.5 aria-[current=true]:bg-white"
+                />
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+
+      {multi && thumbnails && (
+        <div data-thumbs hidden class="mt-3 gap-2 overflow-hidden max-sm:hidden sm:grid" style={thumbStyle}>
+          {thumbs.map((slide, index) => {
+            const more = hiddenCount > 0 && index === thumbs.length - 1;
+            return (
+              <button
+                type="button"
+                data-thumb={index}
+                aria-label={more ? `${index + 1}–${count} / ${count}` : `${index + 1} / ${count}: ${slide.alt}`}
+                aria-current={index === 0 ? 'true' : 'false'}
+                class="relative h-[60px] cursor-pointer overflow-hidden rounded-md border-2 border-transparent opacity-60 transition hover:opacity-100 aria-[current=true]:border-primary-line aria-[current=true]:opacity-100"
+              >
+                <img src={slide.src} alt="" width="1280" height="800" loading="lazy" decoding="async" class="block size-full object-cover object-top" />
+                {more && (
+                  <span aria-hidden="true" class="absolute inset-0 flex items-center justify-center bg-black/60 text-sm font-semibold text-white">
+                    +{hiddenCount + 1}
+                  </span>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  )
+}
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.querySelectorAll('[data-gallery]').forEach((gallery) => {
+    const track = gallery.querySelector('[data-track]');
+    const counter = gallery.querySelector('[data-counter]');
+    const total = gallery.querySelector('[data-total]');
+    const slides = () => [...track.children];
+    let dots = [...gallery.querySelectorAll('[data-dot]')];
+    let thumbs = [...gallery.querySelectorAll('[data-thumb]')];
+    let active = 0;
+
+    const mark = (index) => {
+      active = index;
+      if (counter) counter.textContent = String(index + 1);
+      dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === index)));
+      // Images past the last thumbnail ("+N") highlight that thumbnail.
+      thumbs.forEach((thumb, i) => thumb.setAttribute('aria-current', String(i === Math.min(index, thumbs.length - 1))));
+    };
+    const go = (index, animate = true) => {
+      const count = slides().length;
+      if (count < 2) return;
+      const target = (index + count) % count; // wraps around
+      mark(target);
+      track.scrollTo({ left: target * track.clientWidth, behavior: animate && !reducedMotion.matches ? 'smooth' : 'auto' });
+    };
+
+    // A broken image (e.g. 404) is removed instead of showing a broken-image
+    // icon, whether the main image or its thumbnail hits the error first.
+    // Thumbnails and dots then no longer match, so they are dropped; the
+    // counter and arrows keep working. No image left: no gallery at all.
+    const removeImage = (src) => {
+      const broken = slides().filter((slide) => slide.querySelector('img').src === src);
+      if (broken.length === 0) return;
+      if (import.meta.env.DEV) {
+        console.warn(`[gallery] Image failed to load (project "${gallery.dataset.gallery}"): ${broken[0].getAttribute('href')}`);
+      }
+      broken.forEach((slide) => slide.remove());
+      gallery.querySelector('[data-thumbs]')?.remove();
+      gallery.querySelector('[data-dots]')?.remove();
+      dots = [];
+      thumbs = [];
+      const remaining = slides();
+      remaining.forEach((item, i) => (item.dataset.index = String(i)));
+      if (remaining.length === 0) {
+        gallery.closest('[data-media]')?.removeAttribute('data-media');
+        gallery.remove();
+        return;
+      }
+      if (total) total.textContent = String(remaining.length);
+      if (remaining.length < 2) gallery.querySelector('[data-controls]')?.remove();
+      go(Math.min(active, remaining.length - 1), false);
+    };
+    // "error" does not bubble, so listen in the capture phase; images that
+    // already failed before this script ran are caught by the check below.
+    gallery.addEventListener('error', (event) => event.target.tagName === 'IMG' && removeImage(event.target.src), true);
+    gallery.querySelectorAll('img').forEach((image) => {
+      if (image.complete && image.naturalWidth === 0) removeImage(image.src);
+    });
+
+    if (slides().length < 2) return;
+
+    gallery.querySelectorAll('[data-prev], [data-next], [data-dots], [data-thumbs]').forEach((el) => (el.hidden = false));
+    gallery.querySelector('[data-prev]').addEventListener('click', () => go(active - 1));
+    gallery.querySelector('[data-next]').addEventListener('click', () => go(active + 1));
+    [...dots, ...thumbs].forEach((el) => el.addEventListener('click', () => go(Number(el.dataset.dot ?? el.dataset.thumb))));
+
+    // Swipes / trackpad scrolling update the counter, dots and thumbnails.
+    track.addEventListener(
+      'scroll',
+      () => {
+        const index = Math.round(track.scrollLeft / track.clientWidth);
+        if (index !== active) mark(index);
+      },
+      { passive: true },
+    );
+
+    gallery.addEventListener('keydown', (event) => {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      go(active + (event.key === 'ArrowRight' ? 1 : -1));
+    });
+
+    // The full-screen viewer reports the image it closed on.
+    document.addEventListener('gallery:select', ({ detail }) => {
+      if (detail.group === gallery.dataset.gallery) go(detail.index, false);
+    });
+  });
+</script>

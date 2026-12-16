@@ -1,0 +1,264 @@
+---
+import Icon from './Icon.astro';
+import ProjectGallery from './ProjectGallery.astro';
+import TechList from './TechList.astro';
+import { imageExists } from '../lib/images.js';
+import { cardHover, cardSurface } from '../lib/layout.js';
+import { projectMeta, projectText } from '../lib/projects.js';
+
+// Project card. Same template for every project (see the "projects" schema
+// in src/lib/content.js):
+//   title, "@ company", meta line, summary (max 3 lines), up to 4 tech
+//   badges, footer: "View details" toggle + "Private network" note.
+//
+// With images (data-media on the article), from md up: gallery left,
+// content right; the gallery defines the height, the content starts at the
+// top and is clipped to it. A project only ever shows its OWN images.
+// Without images: a single-column, text-only card (no image area at all).
+// If every image fails to load in the browser, the gallery removes itself and
+// drops data-media, so the card switches to the text-only layout.
+//
+// "View details" expands a panel inside the card, below both columns:
+// details text, highlights, metrics and the demo link. The source link always
+// sits in the footer, right of the toggle. Cards with nothing to show in the
+// panel get no toggle (their links go in the footer).
+//   alternate: image on the right (zig-zag lists). Default false.
+const { project, labels = {}, alternate = false } = Astro.props;
+const {
+  viewDetails = 'View details',
+  hideDetails = 'Hide details',
+  highlightsHeading = 'Highlights',
+  liveDemo = 'Live demo',
+  sourceCode = 'Source code',
+  privateNetwork = 'Private network',
+} = labels;
+
+const MAX_TAGS = 4;
+const { summary, highlights, details } = projectText(project);
+// When the summary is taken from details, don't repeat it in the panel.
+const detailPoints = project.summary ? details : details.slice(1);
+const metrics = project.metrics ?? [];
+const meta = projectMeta(project);
+const links = project.links ?? {};
+const hasLinks = Boolean(links.github || links.demo);
+const hasImages = (project.images ?? []).some((image) => imageExists(typeof image === 'string' ? image : image.src, `projects: ${project.name}`));
+const hasPanel = detailPoints.length > 0 || highlights.length > 0 || metrics.length > 0;
+const titleId = `${project.id}-title`;
+const panelId = `${project.id}-details`;
+
+// Content-column classes that only apply next to the gallery (group = the article).
+const besideMedia = [
+  'md:group-data-[media]/card:row-start-1 md:group-data-[media]/card:h-0 md:group-data-[media]/card:min-h-full md:group-data-[media]/card:overflow-hidden md:group-data-[media]/card:pt-[22px]',
+  alternate ? 'md:group-data-[media]/card:col-start-1 md:group-data-[media]/card:pr-2' : 'md:group-data-[media]/card:col-start-2 md:group-data-[media]/card:pl-2',
+];
+const linkClass = 'inline-flex items-center gap-1.5 text-sm font-medium text-fg-2 transition hover:text-fg';
+---
+
+<article
+  id={project.id}
+  data-media={hasImages ? '' : undefined}
+  class:list={[
+    'group/card overflow-hidden',
+    cardSurface,
+    cardHover,
+    'md:data-[media]:grid md:data-[media]:items-start',
+    alternate ? 'md:data-[media]:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)]' : 'md:data-[media]:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)]',
+  ]}
+>
+  {
+    hasImages && (
+      <ProjectGallery
+        images={project.images}
+        name={project.name}
+        group={project.id}
+        labels={labels}
+        class:list={['md:row-start-1', alternate ? 'md:col-start-2' : 'md:col-start-1']}
+      />
+    )
+  }
+
+  <div class:list={['flex min-w-0 flex-col justify-start gap-4 p-6', besideMedia]}>
+    <header>
+      <h3 id={titleId} class="line-clamp-2 text-xl leading-tight font-semibold tracking-tight text-fg">{project.name}</h3>
+      {
+        project.company && (
+          <p class="mt-1 truncate text-sm text-fg-3">
+            {'@ '}
+            {project.companyUrl ? (
+              <a href={project.companyUrl} target="_blank" rel="noopener noreferrer" class="hover:text-fg hover:underline">
+                {project.company}
+                <span class="sr-only"> (opens in a new tab)</span>
+              </a>
+            ) : (
+              project.company
+            )}
+          </p>
+        )
+      }
+      <p class="mt-2 truncate text-xs font-medium tracking-wide text-fg-3">{meta.join(' · ')}</p>
+    </header>
+
+    {summary && <p class="line-clamp-3 max-w-prose text-sm leading-relaxed text-fg-2">{summary}</p>}
+
+    <TechList techs={project.techs} max={MAX_TAGS} class="-mt-1" />
+
+    {
+      (hasPanel || hasLinks || project.private) && (
+        <footer class="mt-auto flex flex-wrap items-center gap-x-4 gap-y-2 pt-1">
+          {hasPanel && (
+            <button
+              type="button"
+              data-details-toggle
+              aria-expanded="false"
+              aria-controls={panelId}
+              data-label-open={viewDetails}
+              data-label-close={hideDetails}
+              class="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-primary-line/60 px-3.5 py-2 text-sm font-semibold text-link transition hover:border-primary-line hover:bg-primary/10 aria-expanded:border-primary-line aria-expanded:bg-primary/10 focus-visible:ring-2 focus-visible:ring-primary/60 focus-visible:outline-none"
+            >
+              <span data-label>{viewDetails}</span>
+              <Icon name="chevronDown" size={16} class="transition-transform duration-300" />
+            </button>
+          )}
+          {links.github && (
+            <a href={links.github} target="_blank" rel="noopener noreferrer" class={linkClass}>
+              <Icon name="github" size={16} />
+              {sourceCode}
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
+          {!hasPanel && links.demo && (
+            <a href={links.demo} target="_blank" rel="noopener noreferrer" class={linkClass}>
+              <Icon name="external" size={16} />
+              {liveDemo}
+              <span class="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
+          {project.private && !hasLinks && (
+            <span class="inline-flex items-center gap-1.5 text-xs text-fg-3">
+              <Icon name="lock" size={14} />
+              {privateNetwork}
+            </span>
+          )}
+        </footer>
+      )
+    }
+  </div>
+
+  {
+    hasPanel && (
+      <div
+        id={panelId}
+        data-details
+        hidden
+        role="region"
+        aria-labelledby={titleId}
+        class="grid grid-rows-[0fr] opacity-0 transition-[grid-template-rows,opacity] duration-300 ease-out data-open:grid-rows-[1fr] data-open:opacity-100 md:col-span-2 md:row-start-2"
+      >
+        <div class="min-h-0 overflow-hidden">
+          <div class="flex flex-col gap-6 border-t border-line p-6 dark:border-white/10">
+            {detailPoints.length > 0 && (
+              <div class="flex max-w-prose flex-col gap-3 text-sm leading-relaxed text-fg-2">
+                {detailPoints.map((point) => (
+                  <p>{point}</p>
+                ))}
+              </div>
+            )}
+            {highlights.length > 0 && (
+              <div>
+                <h4 class="text-xs font-semibold tracking-wider text-fg-3 uppercase">{highlightsHeading}</h4>
+                <ul class="mt-2 flex list-none flex-col gap-1.5 p-0">
+                  {highlights.map((item) => (
+                    <li class="flex items-start gap-2 text-sm leading-snug text-fg-2">
+                      <Icon name="check" size={16} class="mt-px shrink-0 text-fg-3" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {metrics.length > 0 && (
+              <dl class="grid max-w-xl grid-cols-3 gap-2">
+                {metrics.map((metric) => (
+                  <div class="flex flex-col-reverse justify-end rounded-lg border border-line px-3 py-2.5 dark:border-white/10">
+                    <dt class="text-xs leading-tight text-fg-3">{metric.label}</dt>
+                    <dd class="text-lg leading-tight font-bold tracking-tight text-fg">{metric.value}</dd>
+                  </div>
+                ))}
+              </dl>
+            )}
+            {links.demo && (
+              <div>
+                <a href={links.demo} target="_blank" rel="noopener noreferrer" class={linkClass}>
+                  <Icon name="external" size={16} />
+                  {liveDemo}
+                  <span class="sr-only"> (opens in a new tab)</span>
+                </a>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+    )
+  }
+</article>
+
+<script>
+  // Inline "View details" panels. Cards open independently, unless the list
+  // has data-single-open (accordion: opening one closes the others).
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const DURATION = 300; // matches duration-300 on the panel
+  const setters = new Map();
+
+  document.querySelectorAll('[data-details-toggle]').forEach((button) => {
+    const panel = document.getElementById(button.getAttribute('aria-controls'));
+    const inner = panel.firstElementChild;
+    const card = button.closest('article');
+    const label = button.querySelector('[data-label]');
+    const chevron = button.querySelector('svg');
+    let timer;
+
+    const setOpen = (open) => {
+      clearTimeout(timer);
+      button.setAttribute('aria-expanded', String(open));
+      label.textContent = open ? button.dataset.labelClose : button.dataset.labelOpen;
+      chevron.style.transform = open ? 'rotate(180deg)' : '';
+      const wait = reducedMotion.matches ? 0 : DURATION;
+
+      if (open) {
+        const accordion = card.closest('[data-single-open]');
+        if (accordion) setters.forEach((close, other) => other !== button && accordion.contains(other) && other.getAttribute('aria-expanded') === 'true' && close(false));
+        panel.hidden = false;
+        panel.inert = false;
+        inner.style.overflow = 'hidden';
+        panel.offsetHeight; // apply the collapsed state before animating
+        panel.toggleAttribute('data-open', true);
+        timer = setTimeout(() => (inner.style.overflow = ''), wait);
+      } else {
+        inner.style.overflow = 'hidden';
+        panel.inert = true; // not focusable while collapsing
+        panel.toggleAttribute('data-open', false);
+        timer = setTimeout(() => (panel.hidden = true), wait);
+        // The card only grew downward; if its top scrolled away, bring it back.
+        if (card.getBoundingClientRect().top < 0) card.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      }
+    };
+
+    setters.set(button, setOpen);
+    button.addEventListener('click', () => setOpen(button.getAttribute('aria-expanded') !== 'true'));
+  });
+
+  // A link to #<project-id> opens that card's details on load. Runs after
+  // every page script, so the "View all projects" toggle is ready.
+  const openFromHash = () => {
+    const target = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    const toggle = target?.matches('article') && target.querySelector('[data-details-toggle]');
+    if (!toggle) return;
+    // Reveal the project first if it is behind "View all projects".
+    const more = target.closest('[data-more]');
+    if (more?.hidden) document.querySelector(`[data-more-toggle][aria-controls="${more.id}"]`)?.click();
+    setters.get(toggle)(true);
+    target.scrollIntoView({ block: 'start' });
+  };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', openFromHash);
+  else setTimeout(openFromHash);
+</script>
